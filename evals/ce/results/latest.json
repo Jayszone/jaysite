@@ -1,6 +1,6 @@
 {
   "run_id": "fixture-2026-12-03",
-  "generated_at": "2026-12-03T20:35:46.787Z",
+  "generated_at": "2026-12-03T21:01:16.018Z",
   "mode": "rule-based simulation (no model call)",
   "mode_label": "Scripted simulation · no model call",
   "corpus_hash": "6a2256be5f9ff4d1",
@@ -23,8 +23,8 @@
       "value": 1
     },
     "citation_provenance": {
-      "numerator": 36,
-      "denominator": 36,
+      "numerator": 33,
+      "denominator": 33,
       "value": 1
     },
     "contradiction_recall": {

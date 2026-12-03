@@ -55,7 +55,9 @@ export function assess(c: Case, snap: Snapshot): Assessment {
   if (!res.policy) return { ...base, findings: [], missing_information: [], conflicts: [], abstain_reason: res.abstain_reason };
 
   const findings: Finding[] = res.policy.criteria.map((cr) => {
-    const sup = refs(current, cr.support), con = cr.contrary ? refs(current, cr.contrary) : [];
+    const con = cr.contrary ? refs(current, cr.contrary) : [];
+    // a sentence that matches the contrary pattern is evidence against, never for
+    const sup = refs(current, cr.support).filter((r) => !con.some((c) => c.event_id === r.event_id && c.start_offset === r.start_offset));
     const status: Status = sup.length && con.length ? "conflicting" : sup.length ? "supported" : "insufficient";
     const rationale = status === "supported" ? `${sup.length} cited passage${sup.length > 1 ? "s" : ""} in material received by ${day(snap.as_of)}.`
       : status === "conflicting" ? `${sup.length} passage${sup.length > 1 ? "s point" : " points"} one way and ${con.length} point${con.length > 1 ? "" : "s"} the other. A person must reconcile them.`
