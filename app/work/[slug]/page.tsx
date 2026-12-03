@@ -6,10 +6,11 @@ import Mdx from "@/components/Mdx";
 import SharedDiscoveryCaseStudy from "@/components/sd/CaseStudy";
 import ClaimsCaseStudy from "@/components/ca/ClaimsCaseStudy";
 import HealtheeCaseStudy from "@/components/hs/HealtheeCaseStudy";
+import ClinicalCaseStudy from "@/components/ce/ClinicalCaseStudy";
 import { getProject, getProjects } from "@/lib/content";
 
 // Projects with a fully custom, interactive page.
-const CUSTOM: Record<string, () => React.ReactElement> = { "shared-discovery": SharedDiscoveryCaseStudy, "claims-appeals": ClaimsCaseStudy, "healthee-access": HealtheeCaseStudy };
+const CUSTOM: Record<string, () => React.ReactElement> = { "shared-discovery": SharedDiscoveryCaseStudy, "claims-appeals": ClaimsCaseStudy, "healthee-access": HealtheeCaseStudy, "clinical-evidence-intelligence": ClinicalCaseStudy };
 
 export const dynamicParams = false;
 export function generateStaticParams() { return getProjects().map((p) => ({ slug: p.slug })); }

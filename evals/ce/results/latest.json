@@ -1,0 +1,114 @@
+{
+  "run_id": "fixture-2026-12-03",
+  "generated_at": "2026-12-03T20:35:46.787Z",
+  "mode": "rule-based simulation (no model call)",
+  "mode_label": "Scripted simulation · no model call",
+  "corpus_hash": "6a2256be5f9ff4d1",
+  "scope": "8 snapshots across 6 hand-authored synthetic cases",
+  "caveats": [
+    "Fixture check of pipeline mechanics, not model performance.",
+    "Labels are synthetic and not clinician-validated.",
+    "The engine and the gold labels were written by the same author, so high scores here are expected and prove little.",
+    "The 100-case benchmark and live model runs have not been run."
+  ],
+  "metrics": {
+    "criterion_exact_match": {
+      "numerator": 24,
+      "denominator": 24,
+      "value": 1
+    },
+    "evidence_recall": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1
+    },
+    "citation_provenance": {
+      "numerator": 36,
+      "denominator": 36,
+      "value": 1
+    },
+    "contradiction_recall": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1
+    },
+    "abstention_recall": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1
+    },
+    "false_abstention_rate": {
+      "numerator": 0,
+      "denominator": 6,
+      "value": 0
+    },
+    "validator_errors": 0
+  },
+  "per_status": {
+    "supported": {
+      "precision": {
+        "numerator": 16,
+        "denominator": 16,
+        "value": 1
+      },
+      "recall": {
+        "numerator": 16,
+        "denominator": 16,
+        "value": 1
+      }
+    },
+    "insufficient": {
+      "precision": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1
+      },
+      "recall": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1
+      }
+    },
+    "conflicting": {
+      "precision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1
+      },
+      "recall": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1
+      }
+    }
+  },
+  "by_scenario": {
+    "Temporal change": {
+      "numerator": 12,
+      "denominator": 12,
+      "value": 1
+    },
+    "Insufficient evidence": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1
+    },
+    "Conflicting notes": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1
+    },
+    "Supported": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1
+    }
+  },
+  "not_run": [
+    "Live model assessment",
+    "100-case synthetic benchmark",
+    "Citation entailment (needs human adjudication)",
+    "Critical omission and unsupported-statement audit",
+    "Latency, tokens and cost"
+  ]
+}
