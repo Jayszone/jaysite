@@ -5,7 +5,7 @@ import Workspace from "@/components/ce/Workspace";
 export const metadata: Metadata = { title: "Clinical workspace · Clinical Evidence Intelligence", description: "A scripted, synthetic-data clinical evidence review workspace." };
 export default function Page() {
   return (
-    <div className="ce"><div className="ce-sheet"><CeNav current="workspace" />
+    <div className="ce"><div className="ce-sheet"><CeNav current="workspace" kind="doc" />
       <div className="ce-pad">
         <p className="ce-lab">Live demo · scripted simulation</p>
         <h1 className="ce-h2" style={{ marginTop: 10 }}>Clinical workspace</h1>
