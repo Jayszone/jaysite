@@ -8,7 +8,6 @@ export default function CeNav({ current = "", kind = "story" }: { current?: stri
     <header className={doc ? "ce-nav" : "cs-nav"}>
       <Link href="/" className={doc ? "ce-lab" : "cs-note"} style={{ textDecoration: "none" }}>← Work</Link>
       <nav aria-label="Case study"><ul>{ITEMS.map(([k, l, h]) => <li key={k}><Link href={h} aria-current={current === k ? "page" : undefined}>{l}</Link></li>)}</ul></nav>
-      {doc ? <span className="ce-chip">Independent concept · Synthetic data</span> : <span className="cs-note">Independent concept · synthetic data</span>}
     </header>
   );
 }
