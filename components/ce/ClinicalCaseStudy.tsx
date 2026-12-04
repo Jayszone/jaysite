@@ -108,7 +108,7 @@ export default function ClinicalCaseStudy() {
             <div><b><i style={{ background: "#946100" }} />Illustrative</b><span>The return calculator uses invented inputs. Released time is not cash.</span></div>
             <div><b><i style={{ background: "#5b6a62" }} />Plans</b><span>The rollout is a planning sketch. None of it has happened.</span></div>
           </div>
-          <div className="cs-end"><Link className="cs-btn" href={`${BASE}/deep-dive`}>Research and technical deep dive</Link><Link className="cs-link" href={`${BASE}/workspace`}>Explore the clinical workspace</Link><span className="cs-note">Designed and built by Jay Naik. Not deployed anywhere.</span></div>
+          <div className="cs-end"><Link className="cs-btn" href={`${BASE}/deep-dive`}>Research and technical deep dive</Link><Link className="cs-link" href={`${BASE}/workspace`}>Explore the clinical workspace</Link><span className="cs-note">Designed and built by Jay Naik.</span></div>
         </section>
       </div>
     </div>
