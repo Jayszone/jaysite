@@ -8,8 +8,8 @@ import Funnels from "./Funnels";
 import AdTubeHero from "./AdTubeHero";
 import Workflow from "./Workflow";
 import ResiliaCase from "./ResiliaCase";
-import Layers from "./Layers";
 import Roadmap from "./Roadmap";
+import { Ecosystem, Revenue, Creators } from "./Opportunity";
 
 const BASE = "/work/beyond-the-view";
 const Eyebrow = ({ n, l }: { n: string; l: string }) => <p className="g-eyebrow g-eyebrow-lg">{n} · {l}</p>;
@@ -70,18 +70,25 @@ export default function BtvCaseStudy() {
         </section>
 
         <section className="g-chapter" id="forward" aria-labelledby="forward-h" style={{ paddingBottom: "clamp(56px,7vw,96px)" }}>
-          <Eyebrow n="05" l="TAKING IT FORWARD" />
-          <h2 id="forward-h" className="g-h2" style={{ margin: "10px 0 24px" }}>How I’d bring AdTube to YouTube.</h2>
-          <Layers />
-          <h3 className="g-h3 g-sp">Three phases</h3>
-          <Roadmap />
-          <div className="g-ns"><small>Success metric</small><p className="big">Incremental conversions per dollar spent.</p>
-            <ul className="g-sup"><li>Customer acquisition cost</li><li>Advertiser retention</li><li>Viewer satisfaction</li><li>Responsible advertising</li></ul>
-            <p className="sm">For campaigns that aren’t about direct response, use goal-specific metrics.</p></div>
+          <Eyebrow n="05" l="THE GOOGLE OPPORTUNITY" />
+          <h2 id="forward-h" className="g-h2" style={{ margin: "10px 0 12px" }}>One ecosystem. Multiple opportunities for growth.</h2>
+          <p className="g-p">Google already owns many of the capabilities needed to create, distribute and measure advertising. AdTube could connect them through a unified creative intelligence experience.</p>
+          <div style={{ marginTop: 24 }}><Ecosystem /></div>
+          <h3 className="g-h3 g-sp">Create the ad. Deliver the ad.</h3>
+          <Revenue />
+          <h3 className="g-h3 g-sp">From advertisers to creators.</h3>
+          <Creators />
+          <h3 className="g-h3 g-sp">Implementation and success</h3>
+          <div className="g-twocol">
+            <Roadmap />
+            <div className="g-ns"><small>Primary metric</small><p className="big">Incremental conversions per advertising dollar.</p>
+              <ul className="g-sup"><li>Advertiser retention</li><li>Repeat campaign spending</li><li>Creative production time</li><li>AI generation adoption</li><li>Contribution margin after inference costs</li><li>Viewer satisfaction</li></ul></div>
+          </div>
           <div className="g-det">
+            <details><summary>Positioning</summary><ul><li>Google already integrates Gemini, Nano Banana, Veo and multimodal creation into its advertising ecosystem. AdTube is not a replacement for Asset Studio.</li><li>The proposed difference is deeper creative research, narrative understanding, responsible messaging and commercial validation.</li><li>Every link to AdTube on this page is a proposed integration, not existing functionality.</li></ul></details>
             <details><summary>Technical architecture</summary><ul><li>Creative ingestion, then Gemini multimodal analysis, then narrative understanding.</li><li>Audience research and creative optimization draw on those findings.</li><li>Experimentation tests the results, and real performance feeds back to improve the rest.</li></ul></details>
             <details><summary>Policy and responsible advertising</summary><ul><li>Health statements and emotional pressure around medical events go to human review before any deployment.</li><li>An original creative with unresolved review items cannot run, even as a control.</li><li>No sensitive attributes are inferred or assigned to viewers.</li></ul></details>
-            <details><summary>Research methodology and limits</summary><ul><li>The original ad isn’t available. I rebuilt it from memory and I haven’t verified how it was made.</li><li>Synthetic research and the economics model are hypotheses, not evidence.</li><li>Experiments would use randomized, comparable splits with targeting, bidding and flight dates held constant.</li></ul></details>
+            <details><summary>Measurement methodology and limits</summary><ul><li>Experiments would use randomized, comparable splits with targeting, bidding and flight dates held constant.</li><li>The original ad isn’t available. I rebuilt it from memory. Synthetic research and the economics model are hypotheses, not evidence.</li><li>Product badges in the ecosystem map are simple monograms, not official logos.</li></ul></details>
             <details><summary>Sources</summary><ul><li>Official Google documentation is listed on the <Link href={`${BASE}/notes`}>research notes page</Link>.</li></ul></details>
           </div>
           <p className="g-close">AI makes creative abundant. AdTube helps make it count.</p>

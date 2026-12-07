@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const CH = [["tension", "Tension"], ["wrong", "What went wrong"], ["problem", "Bigger problem"], ["adtube", "AdTube"], ["forward", "Taking it forward"]] as const;
+const CH = [["tension", "Tension"], ["wrong", "What went wrong"], ["problem", "Bigger problem"], ["adtube", "AdTube"], ["forward", "Google opportunity"]] as const;
 export default function ChapterNav() {
   const [on, setOn] = useState<string>("tension");
   useEffect(() => {
