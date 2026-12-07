@@ -24,7 +24,7 @@ export default function BtvCaseStudy() {
 
         <section className="g-chapter first" id="tension" aria-labelledby="tension-h">
           <Eyebrow n="01" l="THE TENSION" />
-          <h1 id="tension-h" className="g-h2" style={{ maxWidth: "18ch", marginTop: 10 }}>Four minutes. One advertisement. A questionable experience.</h1>
+          <h1 id="tension-h" className="g-h2" style={{ maxWidth: "18ch", marginTop: 10 }}>Three minutes in, I still didn’t know what I was being sold.</h1>
           <figure className="g-shot g-framebig" style={{ marginTop: 28 }}>
             <div className="g-ws">
               <div className="g-ws-top"><b>The Resilia aged garlic ad, on YouTube</b><span>REAL SCREENSHOT · SPONSORED</span></div>
@@ -41,24 +41,25 @@ export default function BtvCaseStudy() {
 
         <section className="g-chapter" id="wrong" aria-labelledby="wrong-h">
           <Eyebrow n="02" l="WHAT WENT WRONG" />
-          <h2 id="wrong-h" className="g-h2" style={{ margin: "10px 0 28px" }}>Visually convincing. Commercially questionable.</h2>
+          <h2 id="wrong-h" className="g-h2" style={{ margin: "10px 0 28px" }}>One advertisement. Four red flags.</h2>
           <Wrong />
         </section>
 
         <section className="g-chapter" id="problem" aria-labelledby="problem-h">
           <Eyebrow n="03" l="THE BIGGER PROBLEM" />
-          <h2 id="problem-h" className="g-h2" style={{ margin: "10px 0 12px" }}>Attention doesn’t always mean intent.</h2>
+          <h2 id="problem-h" className="g-h2" style={{ margin: "10px 0 12px" }}>Cheaper ads don’t mean cheaper customers.</h2>
           <p className="g-p">Watching an advertisement does not mean wanting the product.</p>
           <div style={{ marginTop: 24 }}><Compare /></div>
           <h3 className="g-h3 g-sp">What it costs.</h3>
           <Consequences />
-          <h3 className="g-h3 g-sp">Cheaper creative. Expensive customers.</h3>
+          <h3 className="g-h3 g-sp">The hypothetical math.</h3>
           <Funnels compact />
         </section>
 
-        <section className="g-chapter" id="adtube" aria-labelledby="adtube-h" style={{ paddingTop: "clamp(72px, 10vw, 144px)" }}>
+        <section className="g-chapter" id="adtube" aria-labelledby="adtube-h2" style={{ paddingTop: "clamp(72px, 10vw, 144px)" }}>
           <p className="g-eyebrow g-eyebrow-lg">04 · MY PROPOSAL · ADTUBE</p>
-          <div style={{ marginTop: 18 }}><AdTubeHero /></div>
+          <h2 id="adtube-h2" className="g-h2" style={{ margin: "10px 0 28px" }}>Meet AdTube.</h2>
+          <AdTubeHero />
           <h3 id="adtube-h" className="g-h2" style={{ marginTop: "clamp(64px, 9vw, 120px)", fontSize: "clamp(2rem, 1.2rem + 2.4vw, 3.2rem)" }}>See AdTube in action</h3>
           <div style={{ marginTop: 18 }}><Demo /></div>
           <div className="g-cta g-ctabig"><Link className="g-btn" href={`${BASE}/studio`}>Open AdTube Studio</Link><span className="g-quiet">Brief → Create → Understand → Improve → Test</span></div>
@@ -67,7 +68,7 @@ export default function BtvCaseStudy() {
 
         <section className="g-chapter" id="forward" aria-labelledby="forward-h" style={{ paddingBottom: "clamp(56px,7vw,96px)" }}>
           <Eyebrow n="05" l="TAKING IT FORWARD" />
-          <h2 id="forward-h" className="g-h2" style={{ margin: "10px 0 24px" }}>Built on Google’s existing strengths.</h2>
+          <h2 id="forward-h" className="g-h2" style={{ margin: "10px 0 24px" }}>How I’d bring AdTube to YouTube.</h2>
           <Layers />
           <h3 className="g-h3 g-sp">Three phases</h3>
           <Roadmap />

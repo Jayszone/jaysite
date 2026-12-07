@@ -22,7 +22,7 @@ export default function AdTubeHero() {
     <div className="adt adt1" role="group" aria-label="AdTube concept interface. Illustrative, not a working product on this page.">
       <div className="adt-bar"><AdTube size={20} tag /><span>Independent product concept</span></div>
       <div className="adt-body">
-        <h2 className="adt-q">Let’s make a better ad.</h2>
+        <h3 className="adt-q">Let’s make a better ad.</h3>
         <p className="adt-sub">An AI-powered creative intelligence studio for YouTube advertisers.</p>
         <form className="adt-box" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
           <label className="sr-only" htmlFor="adt-in">Product URL or creative brief</label>
