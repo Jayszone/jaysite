@@ -52,7 +52,7 @@ export default function Compare() {
         </div>
       )}
       <div className="g-act" style={{ marginTop: 14 }}>
-        <button style={{ color: "var(--tx)", borderColor: "var(--bd)" }} onClick={() => { if (done) { setT(0); setOn(true); } else setOn(!on); }}>{done ? "↻ Replay" : on ? "❚❚ Pause" : "▶ Play"}</button>
+        <button className="g-ghost" onClick={() => { if (done) { setT(0); setOn(true); } else setOn(!on); }}>{done ? "↻ Replay" : on ? "❚❚ Pause" : "▶ Play"}</button>
       </div>
       <p className="g-note" style={{ marginTop: 14 }}>Google already measures conversions separately from engagement. The opportunity explored here is earlier creative diagnosis and validation.</p>
     </div>

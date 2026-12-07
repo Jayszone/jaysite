@@ -131,3 +131,35 @@
 .g-quote.bl, .g-quote.am { background: none; padding: 0 0 0 14px; border-radius: 0; } .g-quote.bl { border-left: 3px solid var(--bl); } .g-quote.am { border-left: 3px solid var(--am); }
 .g-outs .bl, .g-outs .am { background: none; padding: 4px 0 4px 14px; border-radius: 0; } .g-outs .bl { border-left: 3px solid var(--bl); } .g-outs .am { border-left: 3px solid var(--am); }
 .g-block { background: none; }
+
+/* ---- No enclosing card. Editorial text sits on the site page and follows the site theme, like Shared Discovery.
+   Product UI (dark workspaces, white research and plan panels, cards) keeps its own fixed palette. ---- */
+.g { --wh: var(--bg); --tx: var(--fg); --t2: var(--mute); --bd: var(--line); --gr: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
+.g-ws, .g-lt, .g-studio, .g-tools li, .g-flowrow button, .g-person, .g-plan, .g-flow li, .g-drawer, .g-stage, .g-form select, .g-form input, .g-adv input, .g-chips button, .g-act button { --tx: #202124; --t2: #5F6368; --bd: #DADCE0; --gr: #F1F3F4; }
+.g-lt, .g-tools li, .g-flowrow button, .g-person { color: #202124; }
+.g-sheet { background: none; border: 0; border-radius: 0; overflow: visible; color: var(--fg); }
+.g-chapter.dark { background: none; color: inherit; border-top: 1px solid var(--bd); padding-bottom: 0; }
+.g-chapter.dark .g-p, .g-chapter.dark .g-quiet { color: var(--t2); }
+.g-chapter.dark .g-eyebrow { color: var(--blt) !important; }
+.g-chapter.dark .g-stagebar, .g-stagebar { background: color-mix(in srgb, var(--bg) 92%, transparent); border-color: var(--line); }
+.g-chapter.dark .g-stagebar button, .g-stagebar button { color: var(--mute); } .g-chapter.dark .g-stagebar button[aria-pressed="true"], .g-stagebar button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.g-stagebar { top: 0; position: sticky; }
+.g-btn { background: var(--fg); color: var(--bg) !important; } .g-btn:hover { background: var(--rdt); color: #fff !important; }
+.g-ws .g-btn, .g-askf .g-btn { background: #F1F3F4; color: #111214 !important; }
+.g-flowrow button.lab { background: #e8f0fe; } .g-flowrow button[aria-pressed="true"] { box-shadow: 0 0 0 3px #202124; }
+.g-ask { color: var(--pop-2, var(--blt)); } .g-pill.h { background: transparent; }
+.g-link { color: var(--fg); }
+.g-studio { border-radius: 20px; overflow: hidden; }
+.g-ns { background: #111214; color: #F1F3F4; }
+.g-sig { background: var(--fg); color: var(--bg); }
+.g-note { color: var(--fg); } .g-p { color: var(--fg); opacity: .86; } .g-p.sm, .g-quiet { color: var(--mute); }
+.g-h2, .g-h1, .g-sub { color: var(--fg); }
+.g-chapter.dark .g-p { color: var(--fg); }
+.g-eyebrow, .g-chapter.dark .g-eyebrow { color: var(--fg) !important; }
+.g-ws .g-quiet, .g-ws .g-p, .g-ai .g-quiet { color: #bdc1c6 !important; }
+.g-stagebar button i { opacity: 1; }
+.g-act button.g-ghost { color: var(--fg); border-color: var(--fg); }
+.g-lt .g-note { color: #202124; } .g-stext .g-pill.h { color: var(--fg); border-color: var(--fg); }
+.g-lt .g-quiet, .g-lt .g-p, .g-lt .g-p.sm { color: #5F6368 !important; } .g-phases small { color: var(--fg); opacity: .8; }
+.g-lt .g-link { color: #202124; }
+.g-phases p { color: var(--fg); } .g-phases small { opacity: 1; color: var(--fg); } .g-det ul { color: var(--fg); }
