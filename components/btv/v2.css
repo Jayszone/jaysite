@@ -276,3 +276,4 @@
 .g-ctabig .g-btn { padding: 18px 36px; font-size: 1.1rem; }
 .g-stlight .g-board + p, .g-stlight .g-board + .g-quiet { margin-top: 14px; } .g-stlight .g-act { margin-top: 12px; }
 .g-eyebrow.g-eyebrow-lg { font-size: clamp(1.1rem, .8rem + 1.6vw, 2rem); letter-spacing: .1em; font-weight: 700; }
+.g-screen { position: relative; border-radius: 8px; overflow: hidden; background: #fff; line-height: 0; } .g-screen img { width: 100%; height: auto; display: block; } .g-screen .g-tag { top: auto; bottom: 10px; left: 10px; line-height: 1.4; }

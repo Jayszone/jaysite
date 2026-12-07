@@ -1,8 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Art from "./Art";
-import { Room } from "./Rooms";
-import { fmt, sceneAt } from "@/lib/btv/data";
+import { fmt } from "@/lib/btv/data";
 import { reduced } from "./Stages";
 
 // Two illustrative viewers watch the same reconstructed ad in sync. 180 seconds each. Then the motivations diverge.
@@ -26,15 +24,14 @@ export default function Compare() {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [on]);
-  const done = t >= LEN, sc = sceneAt(t);
+  const done = t >= LEN;
   return (
     <div ref={box}>
       <div className="g-vs" style={{ gap: "clamp(12px,3vw,40px)" }}>
         {V.map((v) => (
           <figure key={v.id}>
-            <Room who={v.id} />
-            <div className="g-dev" role="img" aria-label={`${v.who} watching the same advertisement, at ${fmt(t)}`}>
-              <div className="g-stage" style={{ borderRadius: 6 }}><Art kind={sc.art} /><span className="g-tag red">Same ad · {fmt(t)}</span></div>
+            <div className="g-dev" role="img" aria-label={`${v.who}'s YouTube screen, playing the same advertisement, at ${fmt(t)}`}>
+              <div className="g-screen"><img src="/btv-real-screenshot.webp" alt="" width={1600} height={734} loading="lazy" decoding="async" /><span className="g-tag red">{v.who} · {fmt(t)} watched</span></div>
               <div className="g-bar"><i style={{ width: `${(t / LEN) * 100}%` }} /></div>
             </div>
             <figcaption><b>{v.who}</b><span>{v.ctx}</span>
