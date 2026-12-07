@@ -1,6 +1,6 @@
 // Original illustrated viewing contexts and participant avatars. Faceless and stylized on purpose.
 export const Room = ({ who }: { who: "a" | "b" }) => (
-  <svg viewBox="0 0 320 180" className="g-room" role="img" aria-label={who === "a" ? "Illustration: a viewer relaxed on a sofa with a phone, in warm light" : "Illustration: a viewer leaning forward over a laptop, in cooler light"}>
+  <svg viewBox="0 0 320 180" className="g-room" preserveAspectRatio="xMidYMid slice" role="img" aria-label={who === "a" ? "Illustration: a viewer relaxed on a sofa with a phone, in warm light" : "Illustration: a viewer leaning forward over a laptop, in cooler light"}>
     <rect width="320" height="180" fill={who === "a" ? "#3a2c22" : "#232a30"} /><rect y="132" width="320" height="48" fill={who === "a" ? "#22180f" : "#161b1f"} />
     <circle cx={who === "a" ? 260 : 60} cy="60" r="44" fill={who === "a" ? "#ffd9a0" : "#9fc4d8"} opacity=".22" />
     <rect x="60" y="96" width="200" height="44" rx="12" fill={who === "a" ? "#2f5a56" : "#4a4238"} />
