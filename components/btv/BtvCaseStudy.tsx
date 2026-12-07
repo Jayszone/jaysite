@@ -6,8 +6,7 @@ import Compare from "./Compare";
 import Consequences from "./Consequences";
 import Funnels from "./Funnels";
 import AdTubeHero from "./AdTubeHero";
-import AdTube from "./Brand";
-import Guided from "./Guided";
+import Demo from "./Demo";
 import Layers from "./Layers";
 import Roadmap from "./Roadmap";
 
@@ -49,25 +48,21 @@ export default function BtvCaseStudy() {
         <section className="g-chapter" id="problem" aria-labelledby="problem-h">
           <Eyebrow n="03" l="THE BIGGER PROBLEM" />
           <h2 id="problem-h" className="g-h2" style={{ margin: "10px 0 12px" }}>Attention doesn’t always mean intent.</h2>
-          <p className="g-p">AI makes advertising cheaper to produce. But capturing attention doesn’t necessarily mean creating commercial value.</p>
+          <p className="g-p">Watching an advertisement does not mean wanting the product.</p>
           <div style={{ marginTop: 24 }}><Compare /></div>
-          <h3 className="g-h3 g-sp">Who pays when creative doesn’t work.</h3>
+          <h3 className="g-h3 g-sp">What it costs.</h3>
           <Consequences />
           <h3 className="g-h3 g-sp">Cheaper creative. Expensive customers.</h3>
           <Funnels compact />
         </section>
 
         <section className="g-chapter" id="adtube" aria-labelledby="adtube-h" style={{ paddingTop: "clamp(72px, 10vw, 144px)" }}>
-          <Eyebrow n="04" l="MY PROPOSAL" />
-          <h2 id="adtube-h" className="sr-only">AdTube</h2>
-          <div className="g-adhead"><AdTube size={44} /><p className="g-sub" style={{ margin: 0 }}>A creative intelligence studio for YouTube advertisers.</p></div>
-          <p className="g-p">Create, understand, improve and test advertising creative with Google’s AI capabilities.</p>
-          <p className="g-quiet" style={{ marginTop: 6 }}>An independent product concept. Not an official Google or YouTube product.</p>
-          <div style={{ marginTop: 28 }}><AdTubeHero /></div>
-          <h3 className="g-h2" style={{ marginTop: "clamp(64px, 9vw, 120px)", fontSize: "clamp(2rem, 1.2rem + 2.4vw, 3.2rem)" }}>See AdTube in action</h3>
-          <p className="g-p" style={{ marginBottom: 20 }}>One ad, the Resilia case. Four stages.</p>
-          <Guided />
-          <div className="g-cta"><Link className="g-btn" href={`${BASE}/studio`}>Open AdTube Studio</Link><span className="g-quiet">Brief → Create → Understand → Improve → Test</span></div>
+          <Eyebrow n="04" l="MY PROPOSAL · ADTUBE" />
+          <div style={{ marginTop: 18 }}><AdTubeHero /></div>
+          <h3 id="adtube-h" className="g-h2" style={{ marginTop: "clamp(64px, 9vw, 120px)", fontSize: "clamp(2rem, 1.2rem + 2.4vw, 3.2rem)" }}>See AdTube in action</h3>
+          <div style={{ marginTop: 18 }}><Demo /></div>
+          <div className="g-cta g-ctabig"><Link className="g-btn" href={`${BASE}/studio`}>Open AdTube Studio</Link><span className="g-quiet">Brief → Create → Understand → Improve → Test</span></div>
+          <p className="g-quiet">An independent product concept. Not an official Google or YouTube product.</p>
         </section>
 
         <section className="g-chapter" id="forward" aria-labelledby="forward-h" style={{ paddingBottom: "clamp(56px,7vw,96px)" }}>

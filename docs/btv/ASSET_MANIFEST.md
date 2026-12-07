@@ -39,3 +39,6 @@ Four tiles. Tiles 1 and 2 are **original flat SVG illustrations** (`components/b
 - `btv-wrong-03-medical-conversation.webp`: cinematic medical environment or a conversation about healthcare.
 - `btv-wrong-04-supplement-bottle.webp`: supplement bottle against a cinematic background, no real label text.
 Section 03 viewers (`Rooms.tsx`) are also illustrations. Realistic replacements: `btv-viewer-a-interested.webp`, `btv-viewer-b-curious.webp`.
+
+## Update: images now in use (supplied by the author)
+The four "What went wrong" images, the three AdTube direction thumbnails and the three storyboard frames (`public/btv-wrong-*.webp`, `btv-dir-*.webp`, `btv-sb-*.webp`, `btv-product-thumb.webp`) were cropped from the author's screenshots of AI-generated images, so they are about 1000 px wide at best. Provide the original files for sharper versions. The direction thumbnails and storyboard frames contain generated label and body text (for example "LUMIÈRE", "Premium Aged Garlic Formula") that is placeholder only and must not be read as real product claims. Two small interface overlays were removed from the lifestyle and kitchen frames.
