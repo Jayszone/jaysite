@@ -57,7 +57,7 @@ export default function BtvCaseStudy() {
         </section>
 
         <section className="g-chapter" id="adtube" aria-labelledby="adtube-h" style={{ paddingTop: "clamp(72px, 10vw, 144px)" }}>
-          <Eyebrow n="04" l="MY PROPOSAL · ADTUBE" />
+          <p className="g-eyebrow g-eyebrow-lg">04 · MY PROPOSAL · ADTUBE</p>
           <div style={{ marginTop: 18 }}><AdTubeHero /></div>
           <h3 id="adtube-h" className="g-h2" style={{ marginTop: "clamp(64px, 9vw, 120px)", fontSize: "clamp(2rem, 1.2rem + 2.4vw, 3.2rem)" }}>See AdTube in action</h3>
           <div style={{ marginTop: 18 }}><Demo /></div>
