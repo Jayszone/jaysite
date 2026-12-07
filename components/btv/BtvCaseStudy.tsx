@@ -24,7 +24,7 @@ export default function BtvCaseStudy() {
 
         <section className="g-chapter first" id="tension" aria-labelledby="tension-h">
           <Eyebrow n="01" l="THE TENSION" />
-          <h1 id="tension-h" className="g-h2" style={{ maxWidth: "18ch", marginTop: 10 }}>Three minutes in, I still didn’t know what I was being sold.</h1>
+          <h1 id="tension-h" className="g-h2" style={{ marginTop: 10 }}>Three minutes in, I still didn’t know what I was being sold.</h1>
           <figure className="g-shot g-framebig" style={{ marginTop: 28 }}>
             <div className="g-ws">
               <div className="g-ws-top"><b>The Resilia aged garlic ad, on YouTube</b><span>REAL SCREENSHOT · SPONSORED</span></div>
@@ -59,8 +59,8 @@ export default function BtvCaseStudy() {
         <section className="g-chapter" id="adtube" aria-labelledby="adtube-h2" style={{ paddingTop: "clamp(72px, 10vw, 144px)" }}>
           <p className="g-eyebrow g-eyebrow-lg">04 · MY PROPOSAL · ADTUBE</p>
           <h2 id="adtube-h2" className="g-h2 g-meet" style={{ margin: "10px 0 16px" }}><span className="g-spark" aria-hidden="true">✨</span> Meet AdTube. <span className="g-spark s2" aria-hidden="true">✨</span><span className="g-spark s3" aria-hidden="true">✨</span></h2>
-          <p className="g-p" style={{ maxWidth: "46rem" }}>AdTube is a proposed AI-powered creative studio for YouTube advertisers to create, analyze, refine and test their ads.</p>
-          <p className="g-p" style={{ maxWidth: "46rem", marginBottom: 28 }}>Designed primarily for small and medium-sized businesses, it brings Google’s AI capabilities and advertising intelligence together to help businesses create more effective ads without the need for expensive creative agencies.</p>
+          <p className="g-p" style={{ maxWidth: "none" }}>AdTube is a proposed AI-powered creative studio for YouTube advertisers to create, analyze, refine and test their ads.</p>
+          <p className="g-p" style={{ maxWidth: "none", marginBottom: 28 }}>Designed primarily for small and medium-sized businesses, it brings Google’s AI capabilities and advertising intelligence together to help businesses create more effective ads without the need for expensive creative agencies.</p>
           <AdTubeHero />
           <h3 id="adtube-h" className="g-h2" style={{ marginTop: "clamp(64px, 9vw, 120px)", fontSize: "clamp(2rem, 1.2rem + 2.4vw, 3.2rem)" }}>See AdTube in action</h3>
           <div style={{ marginTop: 18 }}><Demo /></div>
