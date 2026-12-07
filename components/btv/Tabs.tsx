@@ -54,6 +54,9 @@ export function Attention({ seek }: { seek: (t: number) => void }) {
   );
 }
 
+const SEAT: Record<string, [string, string]> = { shopper: ["#2f5a56", "#e8b27c"], curious: ["#6e8fb0", "#dde7f1"], price: ["#8a5a00", "#f6ecd2"], low: ["#7a756a", "#e9e5da"], custom: ["#1b1b1a", "#e9e5da"] };
+const Seat = ({ id }: { id: string }) => <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill={SEAT[id]?.[1] ?? "#e9e5da"} /><circle cx="22" cy="16" r="6.5" fill={SEAT[id]?.[0] ?? "#1b1b1a"} /><path d="M8 40 C 9 29, 35 29, 36 40 A22 22 0 0 1 8 40Z" fill={SEAT[id]?.[0] ?? "#1b1b1a"} /></svg>;
+
 export function Audience() {
   const [a, setA] = useState<Archetype>(PRESETS[1]);
   const set = <K extends keyof Archetype>(k: K, v: Archetype[K]) => setA({ ...a, [k]: v, id: "custom", name: "Custom archetype" });
@@ -62,17 +65,19 @@ export function Audience() {
   return (
     <div className="btv-tab">
       <p className="btv-note">Synthetic audience research generates hypotheses. It is not consumer research and cannot establish purchase probabilities. These answers come from templates applied to the reconstructed timeline, not from a model.</p>
-      <div className="btv-chips" role="group" aria-label="Archetype">{PRESETS.map((p) => <button key={p.id} aria-pressed={a.id === p.id} onClick={() => setA(p)}>{p.name}</button>)}</div>
-      <div className="btv-form">
-        <label>Product familiarity{sel("familiarity", [["none", "None"], ["some", "Some"], ["high", "High"]])}</label>
-        <label>Shopping motivation{sel("motivation", [["routine", "Maintains a routine"], ["curious", "Curious"], ["bargain", "Looks for a deal"], ["none", "None"]])}</label>
-        <label>Relevant interests{sel("interests", [["cardio", "Heart wellness"], ["wellness", "General wellness"], ["other", "Neither"]])}</label>
-        <label>Price sensitivity{sel("price", [["low", "Low"], ["mid", "Medium"], ["high", "High"]])}</label>
-        <label>Brand familiarity{sel("brand", [["unknown", "Unfamiliar"], ["known", "Familiar"]])}</label>
-        <label>Purchase stage{sel("stage", [["unaware", "Unaware"], ["considering", "Considering"], ["ready", "Ready to buy"]])}</label>
-      </div>
-      <p className="btv-quiet">Archetypes are illustrative. They are not inferred from real users, and nothing about health, race or religion is inferred.</p>
-      <dl className="btv-room">{QUESTIONS.map((q) => <div key={q}><dt>{q}</dt><dd>{ans[q]}</dd></div>)}</dl>
+      <div className="btv-seats" role="group" aria-label="Research participants">{[...PRESETS, ...(a.id === "custom" ? [a] : [])].map((p) => <button key={p.id} aria-pressed={a.id === p.id} onClick={() => setA(p)}><Seat id={p.id} />{p.name}</button>)}</div>
+      <details className="btv-shape"><summary>Shape this participant</summary>
+        <div className="btv-form">
+          <label>Product familiarity{sel("familiarity", [["none", "None"], ["some", "Some"], ["high", "High"]])}</label>
+          <label>Shopping motivation{sel("motivation", [["routine", "Maintains a routine"], ["curious", "Curious"], ["bargain", "Looks for a deal"], ["none", "None"]])}</label>
+          <label>Relevant interests{sel("interests", [["cardio", "Heart wellness"], ["wellness", "General wellness"], ["other", "Neither"]])}</label>
+          <label>Price sensitivity{sel("price", [["low", "Low"], ["mid", "Medium"], ["high", "High"]])}</label>
+          <label>Brand familiarity{sel("brand", [["unknown", "Unfamiliar"], ["known", "Familiar"]])}</label>
+          <label>Purchase stage{sel("stage", [["unaware", "Unaware"], ["considering", "Considering"], ["ready", "Ready to buy"]])}</label>
+        </div>
+        <p className="btv-quiet">Illustrative archetypes. Nothing about health, race or religion is inferred from any real person.</p>
+      </details>
+      <div className="btv-talk" aria-label={`${a.name} answers`}>{QUESTIONS.map((q) => <div key={q}><p className="q">{q}</p><p className="a">{ans[q]}</p></div>)}</div>
     </div>
   );
 }

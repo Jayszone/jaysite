@@ -83,7 +83,7 @@ export default function Lab({ compact = false }: { compact?: boolean }) {
                 <Art kind={scene.art} label={`Abstract frame for scene ${scene.n}: ${scene.title}`} />
                 <div className="btv-cap"><b>{fmt(t)}</b> {scene.narration}</div>
                 {scene.product !== "none" && <span className="btv-prod">Product on screen</span>}
-                <span className="btv-tm">Reconstruction · abstract frames</span>
+                <span className="btv-tm">Reconstruction · illustrated frames</span>
               </div>
               <div className="btv-ctl">
                 <button className="btv-play" onClick={() => { if (t >= DURATION - 1) seek(0); setPlaying(!playing); }} aria-label={playing ? "Pause" : "Play"}>{playing ? "Pause" : "Play"}</button>

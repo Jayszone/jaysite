@@ -11,7 +11,7 @@ export default function Hero() {
         <div className="btv-scan" aria-hidden="true" />
         <ul className="btv-notes" aria-hidden="true">{NOTES.map((n, i) => <li key={n} style={{ ["--i" as string]: i }}>{n}</li>)}</ul>
       </div>
-      <figcaption>Reconstruction from my firsthand observation, in abstract frames. The original ad isn’t available for analysis, and I haven’t verified how it was made.</figcaption>
+      <figcaption>Reconstruction from my firsthand observation, in illustrated frames. The original ad isn’t available for analysis, and I haven’t verified how it was made.</figcaption>
     </figure>
   );
 }
