@@ -18,7 +18,6 @@ export default function Layers() {
       </div>
       <div className="g-join" aria-hidden="true"><svg viewBox="0 0 560 46"><g stroke="currentColor" strokeOpacity=".5" fill="none" strokeWidth="2"><path d="M93 0 V16 Q93 24 105 24 H275 V46" /><path d="M280 0 V46" /><path d="M467 0 V16 Q467 24 455 24 H285 V46" /></g></svg><AdTube size={26} tag /></div>
       <p className="g-stext g-fade" key={k} aria-live="polite" style={{ marginTop: 16 }}><b>{s.t}.</b> {s.more}</p>
-      <p className="g-quiet">AdTube is my proposed extension, focused on narrative research, creative validation and continuous improvement.</p>
     </div>
   );
 }

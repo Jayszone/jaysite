@@ -12,7 +12,7 @@ export default function Demo() {
         <button aria-pressed={m === "create"} onClick={() => setM("create")}>Create from a product URL</button>
         <button aria-pressed={m === "analyze"} onClick={() => setM("analyze")}>Analyze an existing ad</button>
       </div>
-      <p className="g-quiet" style={{ margin: "10px 0 16px" }}>Curated demonstration. Prepared data, no live model output.</p>
+      <div style={{ height: 14 }} />
       {m === "create" ? <Journey /> : <Guided />}
     </div>
   );

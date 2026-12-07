@@ -35,7 +35,6 @@ export default function BtvCaseStudy() {
           <div className="g-points" aria-label="What I remember of the ad">
             {POINTS.map((col, c) => <ol key={c} start={c * 3 + 1}>{col.map((t, i) => <li key={t}><i>{c * 3 + i + 1}</i>{t}</li>)}</ol>)}
           </div>
-          <p className="g-quiet" style={{ marginTop: 10 }}>My recollection of the story. Not a verified transcript.</p>
           <p className="g-p" style={{ marginTop: 24, fontFamily: "var(--serif)", fontSize: "1.4rem" }}>I almost skipped this advertisement. I stayed because I wanted to understand the story, not because I wanted the product.</p>
         </section>
 
@@ -65,7 +64,6 @@ export default function BtvCaseStudy() {
           <h3 id="adtube-h" className="g-h2" style={{ marginTop: "clamp(64px, 9vw, 120px)", fontSize: "clamp(2rem, 1.2rem + 2.4vw, 3.2rem)" }}>See AdTube in action</h3>
           <div style={{ marginTop: 18 }}><Demo /></div>
           <div className="g-cta g-ctabig"><Link className="g-btn" href={`${BASE}/studio`}>Open AdTube Studio</Link><span className="g-quiet">Brief → Create → Understand → Improve → Test</span></div>
-          <p className="g-quiet">An independent product concept. Not an official Google or YouTube product.</p>
         </section>
 
         <section className="g-chapter" id="forward" aria-labelledby="forward-h" style={{ paddingBottom: "clamp(56px,7vw,96px)" }}>
