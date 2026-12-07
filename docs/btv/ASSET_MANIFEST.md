@@ -45,3 +45,6 @@ The four "What went wrong" images, the three AdTube direction thumbnails and the
 
 ## Update: Section 02 layout
 Section 02 is now a list of four concerns beside one large image that follows the selection. Tile 1 is the author's family photograph (cropped from a layout mock; the baked-in tag and caption bar were removed). Tiles 2 to 4 are the earlier ChatGPT crops. All are AI-generated and labelled "Representative image". Replace with full-size originals when available.
+
+## Update: AdTube start screen
+`public/btv-ex-product.webp`, `btv-ex-lifestyle.webp`, `btv-ex-story.webp` are cropped from the author's ChatGPT mock (about 750 px wide). Two small logo marks were softened out of the lifestyle image. The lifestyle frame still shows a sportswear brand mark on the waistband; replace it with a clean original before wide sharing.

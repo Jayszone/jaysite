@@ -5,8 +5,8 @@ import { Experiment, Improve, Research, STAGES, Understand, type StageKey } from
 import { DURATION } from "@/lib/btv/data";
 
 // Four guided product experiences sharing one ad context (the playhead carries across stages).
-export default function Guided() {
-  const [stage, setStage] = useState<StageKey>("understand");
+export default function Guided({ initial = "understand" }: { initial?: StageKey }) {
+  const [stage, setStage] = useState<StageKey>(initial);
   const [t, setT] = useState(30);
   const seek = (x: number) => setT(Math.max(0, Math.min(DURATION - 1, x)));
   return (
