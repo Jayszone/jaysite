@@ -295,4 +295,3 @@
 @media (max-width: 900px) { .g-wrongsplit { grid-template-columns: 1fr; } .g-wstage { order: -1; position: static; } }
 .g-h2.g-meet { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem); max-width: none; } .g-spark { display: inline-block; font-size: .8em; animation: twinkle 2.6s ease-in-out infinite; } .g-spark.s2 { animation-delay: .8s; font-size: .55em; vertical-align: super; } .g-spark.s3 { animation-delay: 1.6s; font-size: .4em; vertical-align: sub; }
 @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1) rotate(0); } 50% { opacity: .45; transform: scale(.82) rotate(12deg); } } @media (prefers-reduced-motion: reduce) { .g-spark { animation: none; } }
-.g-meetrow { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 12px clamp(24px, 5vw, 80px); align-items: start; margin-top: 10px; } .g-meetrow .g-p { font-size: clamp(1rem, .95rem + .3vw, 1.15rem); } @media (max-width: 800px) { .g-meetrow { grid-template-columns: 1fr; } }
