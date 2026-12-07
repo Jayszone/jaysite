@@ -52,3 +52,14 @@ test("every participant answers every scene question before and after the produc
   for (const id of ["shopper", "curious", "price", "low"]) for (const t of [0, 100, 190, 230]) { const a = sceneAnswers(id, t)!; for (const q of SCENE_QS) assert.ok(a[q].length > 5, `${id} ${t} ${q}`); }
   assert.notEqual(sceneAnswers("shopper", 10)!["What is unclear?"], sceneAnswers("shopper", 190)!["What is unclear?"]);
 });
+
+import { draft, EMPTY, healthFlags } from "../../lib/btv/create";
+test("create: draft names the product in the first beat, scales to duration and never invents benefits", () => {
+  const d = draft({ ...EMPTY, product: "Reusable bottle", audience: "Commuters", duration: 15 });
+  assert.equal(d.beats[0].t, "0:00"); assert.ok(d.beats[0].text.includes("Reusable bottle")); assert.equal(d.beats.length, 4);
+  assert.ok(d.script.every(([, t]) => !/cure|heals|prevents/i.test(t))); assert.equal(d.blocked, false);
+});
+test("create: health-claim words are flagged for review", () => {
+  assert.deepEqual(healthFlags("supports heart health and helps prevent disease").sort(), ["disease", "heart", "prevent"].sort());
+  assert.equal(draft({ ...EMPTY, product: "garlic for circulation" }).blocked, true);
+});

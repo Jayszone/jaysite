@@ -11,7 +11,7 @@ export default function Page() {
   const a = calc(DEFAULTS[0]), b = calc(DEFAULTS[1]);
   return (
     <div className="btv"><div className="btv-sheet btv-notes-page">
-      <nav className="btv-nav" aria-label="Case study"><Link href="/work/beyond-the-view">← Beyond the View</Link><span><Link href="/work/beyond-the-view/lab">Creative Lab</Link></span></nav>
+      <nav className="btv-nav" aria-label="Case study"><Link href="/work/beyond-the-view">← Beyond the View</Link><span><Link href="/work/beyond-the-view/studio">AdTube Studio</Link></span></nav>
       <article className="btv-doc">
         <h1 className="btv-h2">Research and strategy notes</h1>
         <p className="btv-p">The thinking behind the story. Everything here is an independent exploration. I assume no access to internal Google systems or data, and nothing is a finding about any company or product.</p>
@@ -22,7 +22,7 @@ export default function Page() {
 
         <h2 className="btv-h3">The strategic shift</h2>
         <p className="btv-p">Generative AI lowers the cost of making an ad. It doesn&apos;t lower the cost of distributing one, and it doesn&apos;t say whether the ad works. My hypothesis is that the supply of creative may grow faster than advertisers&apos; ability to judge it. That is a conceptual shift, not a measured trend.</p>
-        <p className="btv-p">Google already offers pieces of the surrounding ecosystem: Gemini for multimodal understanding, Veo for video generation, Asset Studio for creative production and Google Ads for deployment. The Lab would sit between production and deployment. See the sources below.</p>
+        <p className="btv-p">Google already offers pieces of the surrounding ecosystem: Gemini for multimodal understanding, Veo for video generation, Asset Studio for creative production and Google Ads for deployment. AdTube would sit between production and deployment. See the sources below.</p>
 
         <h2 className="btv-h3">How this could work at YouTube</h2>
         <p className="btv-p"><b>Start with</b> small and medium direct-response advertisers, in a carefully scoped health and wellness pilot, entering through existing Google Ads creative and campaign flows.</p>
@@ -30,7 +30,7 @@ export default function Page() {
         <p className="btv-p"><b>Validate before going broad:</b> audit existing creatives against human expert assessments, evaluate model accuracy and uncertainty, compare current creative guidance with narrative-aware recommendations, run controlled advertiser experiments, and measure advertiser outcomes and viewer experience.</p>
 
         <h2 className="btv-h3">Why cheap creative isn&apos;t cheap customers</h2>
-        <p className="btv-p">Two hypothetical campaigns with the same $10,000 of media. A: cheap creative, product seen late. B: more revision cost, product seen earlier. All inputs invented. <Link href="/work/beyond-the-view/lab#economics">Change them in the studio.</Link></p>
+        <p className="btv-p">Two hypothetical campaigns with the same $10,000 of media. A: cheap creative, product seen late. B: more revision cost, product seen earlier. All inputs invented. <Link href="/work/beyond-the-view/studio#economics">Change them in the studio.</Link></p>
         <table className="btv-table"><thead><tr><th scope="col"><span className="sr-only">Measure</span></th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr><th scope="row">Customer acquisition cost</th><td>{usd(a.cac)}</td><td>{usd(b.cac)}</td></tr><tr><th scope="row">Contribution after ads and creative</th><td>{usd(a.contribution)}</td><td>{usd(b.contribution)}</td></tr></tbody></table>
 
         <h2 className="btv-h3">Success metrics, as a framework</h2>

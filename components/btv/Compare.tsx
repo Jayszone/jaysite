@@ -8,8 +8,8 @@ import { reduced } from "./Stages";
 // Two illustrative viewers watch the same reconstructed ad in sync. 180 seconds each. Then the motivations diverge.
 const LEN = 180, RUN = 7;
 const V = [
-  { id: "a", who: "Viewer A", ctx: "Interested in the product category", quote: "I want to learn more about this product.", out: "Might consider a purchase.", tone: "bl" },
-  { id: "b", who: "Viewer B", ctx: "Curious about the unusual ad", quote: "I wanted to see where this strange story was going.", out: "No purchase intent.", tone: "am" },
+  { id: "a", who: "Viewer A", ctx: "Interested in the product", quote: "I want to learn more about this product.", out: "Might consider a purchase.", tone: "bl" },
+  { id: "b", who: "Viewer B", ctx: "Curious about the story, not interested in purchasing", quote: "I wanted to see where this strange story was going.", out: "No purchase intent.", tone: "am" },
 ] as const;
 export default function Compare() {
   const [t, setT] = useState(0), [on, setOn] = useState(false), started = useRef(false), box = useRef<HTMLDivElement>(null);
@@ -54,7 +54,7 @@ export default function Compare() {
       <div className="g-act" style={{ marginTop: 14 }}>
         <button className="g-ghost" onClick={() => { if (done) { setT(0); setOn(true); } else setOn(!on); }}>{done ? "↻ Replay" : on ? "❚❚ Pause" : "▶ Play"}</button>
       </div>
-      <p className="g-note" style={{ marginTop: 14 }}>Google already measures engagement and conversions separately. This is a hypothesis about earlier creative validation, not a flaw in those metrics.</p>
+      <p className="g-note" style={{ marginTop: 14 }}>Google already measures engagement and conversions separately. This is about checking creative earlier, not a flaw in those metrics.</p>
     </div>
   );
 }

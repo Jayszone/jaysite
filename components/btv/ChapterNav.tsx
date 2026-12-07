@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const CH = [["tension", "Tension"], ["observations", "Observations"], ["problem", "Problem"], ["impact", "Impact"], ["proposal", "Proposal"], ["product", "Product"], ["implementation", "Implementation"]] as const;
+const CH = [["tension", "Tension"], ["wrong", "What went wrong"], ["problem", "Bigger problem"], ["adtube", "AdTube"], ["forward", "Taking it forward"]] as const;
 export default function ChapterNav() {
   const [on, setOn] = useState<string>("tension");
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function ChapterNav() {
     <nav className="g-chnav" aria-label="Chapters">
       <Link href="/" className="back">← Work</Link>
       <ol>{CH.map(([id, l], i) => <li key={id}><a href={`#${id}`} aria-current={on === id ? "true" : undefined}><i>0{i + 1}</i><span>{l}</span></a></li>)}</ol>
-      <Link href="/work/beyond-the-view/lab" className="g-chlab">Open full lab →</Link>
+      <Link href="/work/beyond-the-view/studio" className="g-chlab">Open AdTube Studio →</Link>
     </nav>
   );
 }

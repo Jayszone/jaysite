@@ -13,7 +13,7 @@ export default function Guided() {
     <div>
       <div className="g-stagebar" role="group" aria-label="Product stages">
         {STAGES.map(([k, l], i) => <button key={k} aria-pressed={stage === k} onClick={() => setStage(k)}><i>0{i + 1}</i>{l}</button>)}
-        <Link href="/work/beyond-the-view/lab" className="g-link" style={{ marginLeft: "auto", alignSelf: "center", color: "inherit" }}>Open full workspace →</Link>
+        <Link href="/work/beyond-the-view/studio" className="g-link" style={{ marginLeft: "auto", alignSelf: "center", color: "inherit" }}>Open AdTube Studio →</Link>
       </div>
       <div style={{ marginTop: 16 }} key={stage} className="g-fade">
         {stage === "understand" && <Understand t={t} seek={seek} go={setStage} />}

@@ -2,8 +2,8 @@
 
 An independent product exploration of a creative intelligence studio for YouTube advertising. Not an official Google or YouTube product.
 
-- Story page (five moments): `components/btv/BtvCaseStudy.tsx` at `/work/beyond-the-view`, with the guided demo in `GuidedDemo.tsx`. Research and strategy notes at `/work/beyond-the-view/notes`. The studio: `components/btv/Lab.tsx` and `Tabs.tsx` at `/work/beyond-the-view/lab`.
-- Data and logic (pure TypeScript, unit tested): `lib/btv/data.ts` (reconstructed scenes, observations, archetype templates, variants, sources), `econ.ts` (campaign economics), `experiment.ts` (experiment planner).
+- Story page (five sections: Tension, What went wrong, Bigger problem, AdTube, Taking it forward): `components/btv/BtvCaseStudy.tsx` at `/work/beyond-the-view`. AdTube concept interface: `AdTubeHero.tsx`; guided demo: `Guided.tsx` and `Stages.tsx`. Research and strategy notes at `/work/beyond-the-view/notes`. The studio (Brief → Create → Understand → Improve → Test): `Studio.tsx` and `Create.tsx` at `/work/beyond-the-view/studio`.
+- Data and logic (pure TypeScript, unit tested): `lib/btv/data.ts` (reconstructed scenes, observations, archetype templates, variants, sources), `create.ts` (template-based brief, script and storyboard drafting, flags health wording; not a model), `econ.ts` (campaign economics), `experiment.ts` (experiment planner).
 - Run: `npm run dev`. Tests: `node --import tsx --test tests/btv/btv.test.ts`.
 
 ## What is real and what is not

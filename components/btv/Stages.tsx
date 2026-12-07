@@ -35,9 +35,10 @@ export function Frame({ si, t, children }: { si: number; t?: number; children?: 
 
 /* ---------- 1. Understand ---------- */
 export function Understand({ t, seek, go }: { t: number; seek: (t: number) => void; go: (k: StageKey) => void }) {
-  const [adv, setAdv] = useState(false), [ev, setEv] = useState(false);
+  const [adv, setAdv] = useState(false), [ev, setEv] = useState(false), [lens, setLens] = useState<"timing" | "claims" | "rep">("timing");
   const scene = sceneAt(t), si = scene.n - 1;
-  const [h, sub] = HEAD[scene.id];
+  const [h0, sub0] = HEAD[scene.id];
+  const [h, sub] = lens === "timing" ? [h0, sub0] : lens === "claims" ? ["Some scenes imply a health benefit.", "Scenes 4 and 5 put a medical event next to the product. A reviewer should check substantiation. This is not a policy finding."] : ["The story leans on exclusion and a cultural setting.", "These are interpretations for human review. Depicting them is not itself a problem. How they are used is the question."];
   const pct = (x: number) => `${(x / DURATION) * 100}%`;
   const dots = SCENES.flatMap((s) => s.obs.filter((o) => o.kind !== "fact" || o.tier).map((o) => ({ o, s })));
   return (
@@ -59,7 +60,8 @@ export function Understand({ t, seek, go }: { t: number; seek: (t: number) => vo
         </div>
         <div className="g-ai">
           <h4>Creative intelligence</h4>
-          <div className="g-find g-fade" key={scene.id}><b>{h}</b><p>{sub}</p></div>
+          <div className="g-more" role="group" aria-label="Finding type"><button aria-pressed={lens === "timing"} onClick={() => setLens("timing")}>Product timing</button><button aria-pressed={lens === "claims"} onClick={() => setLens("claims")}>Claim risks</button><button aria-pressed={lens === "rep"} onClick={() => setLens("rep")}>Representation</button></div>
+          <div className="g-find g-fade" key={scene.id + lens}><b>{h}</b><p>{sub}</p></div>
           <div className="g-act"><button className="pri" onClick={() => go("research")}>Explore audience interpretation</button><button aria-pressed={ev} onClick={() => setEv(!ev)}>View supporting evidence</button></div>
           {ev && (
             <ul className="g-drawer g-fade" aria-label={`Evidence for scene ${scene.n}`}>
@@ -69,6 +71,7 @@ export function Understand({ t, seek, go }: { t: number; seek: (t: number) => vo
               ))}
             </ul>
           )}
+          <figure className="g-srcthumb"><img src="/btv-real-screenshot.webp" alt="The author’s real YouTube screenshot of the ad, used here as the source case" width={800} height={367} loading="lazy" /><figcaption>Source case: the author’s screenshot</figcaption></figure>
           <p className="g-quiet" style={{ marginTop: "auto" }}>Findings are prepared interpretations of a reconstruction, not live model output.</p>
         </div>
       </div>
@@ -138,6 +141,8 @@ export function Improve() {
         </div>
         <p className="g-p sm" role="status" style={{ marginTop: 0 }}>{log}</p>
         {fx.claims && <ul className="g-claims g-fade" aria-label="Claims to review">{v.claims.map((c) => <li key={c}>{c}</li>)}</ul>}
+        <h4 className="g-quiet" style={{ margin: "14px 0 4px", fontWeight: 700 }}>Proposed script · {v.name}</h4>
+        <ul className="g-script">{v.script.map(([tm, tx]) => <li key={tm}><b>{tm}</b><span>{tx}</span></li>)}</ul>
         <ol className="g-board" aria-label="Storyboard">{shown.map((f, i) => <li key={`${vi}-${f.t}-${f.art}-${i}`} style={{ ["--i" as string]: i } as React.CSSProperties}><figure className={f.product ? "pd" : ""}><Art kind={f.art} /><figcaption><b>{f.t}{f.product ? " · product on screen" : ""}</b>{f.text}</figcaption></figure></li>)}</ol>
         <p className="g-quiet" style={{ marginTop: 12 }}>Proposed directions are hypotheses, not claims of better performance. Bracketed script text must be verified against the product label.</p>
       </div>

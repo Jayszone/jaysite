@@ -1,11 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Funnels from "./Funnels";
-import { Experiment, Improve, Research, Understand, reduced, type StageKey } from "./Stages";
+import { Experiment, Improve, Research, Understand } from "./Stages";
+import { BriefForm, CreateView } from "./Create";
+import AdTube from "./Brand";
+import { EMPTY, type Brief } from "@/lib/btv/create";
 import { DURATION, MARKERS, SCENES, SOURCE_NOTE, TIER, fmt, sceneAt } from "@/lib/btv/data";
 
-const NAV = [["understand", "Understand", "Narrative and product timing"], ["research", "Research", "Synthetic perspectives"], ["improve", "Improve", "Creative directions"], ["experiment", "Experiment", "Test plan"], ["economics", "Economics", "Hypothetical funnels"]] as const;
-type Key = StageKey | "economics";
+const NAV = [["brief", "Brief", "Product, goal, audience"], ["create", "Create", "Script and storyboard"], ["understand", "Understand", "Narrative and risks"], ["improve", "Improve", "Directions and research"], ["test", "Test", "Experiments and economics"]] as const;
+type Key = "home" | (typeof NAV)[number][0];
 const ALL_OBS = SCENES.flatMap((s) => s.obs.map((o) => ({ ...o, scene: s })));
 
 const ASK = ["How long until the product appears?", "Which scenes might need policy review?", "What would you test first?", "What can't this analysis tell us?"];
@@ -21,7 +24,7 @@ function reply(q: string): { text: string; at?: number } {
 
 
 export default function Studio() {
-  const [mode, setMode] = useState<"demo" | "live">("demo"), [view, setView] = useState<Key>("understand");
+  const [mode, setMode] = useState<"demo" | "live">("demo"), [view, setView] = useState<Key>("home"), [brief, setBrief] = useState<Brief>(EMPTY), [sub, setSub] = useState<string>("narrative");
   const [t, setT] = useState(30), [playing, setPlaying] = useState(false);
   const [left, setLeft] = useState(true), [right, setRight] = useState(true);
   const [chat, setChat] = useState<{ q: string; text: string }[]>([]), [free, setFree] = useState("");
@@ -40,11 +43,12 @@ export default function Studio() {
   const ask = (q: string) => { if (!q.trim()) return; const r = reply(q); setChat((c) => [...c, { q, text: r.text }]); if (r.at !== undefined) { seek(r.at); setPlaying(false); } setFree(""); };
   const onFile = (f: File | null) => { if (!f) return; if (f.size > 200 * 1024 * 1024) { alert("That file is over 200 MB. Choose a shorter clip."); return; } if (file) URL.revokeObjectURL(file.url); setFile({ url: URL.createObjectURL(f), name: f.name }); };
   const pct = (x: number) => `${(x / DURATION) * 100}%`;
-  const go = (k: Key) => { setView(k); setPlaying(false); };
-  const needsAd = ["understand", "research"].includes(view);
+  const go = (k: Key, sb?: string) => { setView(k); if (sb) setSub(sb); setPlaying(false); };
+  const needsAd = view === "understand";
   return (
     <div className="g-studio" data-left={left} data-right={right}>
       <header className="g-st-top">
+        <AdTube size={17} tag />
         <div className="g-act" role="group" aria-label="Mode"><button aria-pressed={!live} onClick={() => setMode("demo")}>Curated demonstration</button><button aria-pressed={live} onClick={() => { setMode("live"); setPlaying(false); }}>Live analysis</button></div>
         <p className="g-quiet">{live ? "Live analysis · nothing is running" : "Curated demonstration · prepared findings, not live model output"}</p>
         <div className="g-act" style={{ marginLeft: "auto" }}><button aria-pressed={left} onClick={() => setLeft(!left)}>Navigation</button><button aria-pressed={right} onClick={() => setRight(!right)}>Research panel</button></div>
@@ -52,6 +56,7 @@ export default function Studio() {
       <div className="g-st-grid">
         {left && (
           <nav className="g-rail" aria-label="Studio stages">
+            <button aria-pressed={view === "home"} aria-current={view === "home" ? "page" : undefined} onClick={() => go("home")}><i>⌂</i><b>Home</b><span>What are we creating?</span></button>
             {NAV.map(([k, l, d], i) => <button key={k} aria-pressed={view === k} aria-current={view === k ? "page" : undefined} onClick={() => go(k)}><i>0{i + 1}</i><b>{l}</b><span>{d}</span></button>)}
             <p className="g-quiet" style={{ marginTop: 14 }}>Advertisement</p>
             <p style={{ fontSize: 13 }}><b>Aged garlic supplement ad</b><br /><span className="g-quiet">Reconstruction · 4:00 · from the author’s observation</span></p>
@@ -59,22 +64,39 @@ export default function Studio() {
           </nav>
         )}
         <div className="g-main" role="region" aria-label="Workspace">
-          {live ? (
+          {live && view === "understand" ? (
             <div>
               {file ? <video ref={video} src={file.url} controls className="g-vid" onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} aria-label={`Your video: ${file.name}`} /> : <div className="g-stage g-after"><div><b>No video yet</b><p>Choose a file in the navigation panel. It plays here only, in your browser.</p></div></div>}
               <div className="g-block" role="status" style={{ background: "#2a1d08", color: "#ffd9a0", borderColor: "#7a4a00" }}><b>Live analysis isn’t available in this build.</b><p style={{ marginTop: 4 }}>It would need a server-side multimodal API key, which isn’t configured. Nothing is analyzed and no results are shown. You can still watch your video and add your own notes.</p></div>
               {file && <form className="g-form" style={{ marginTop: 12 }} onSubmit={(e) => { e.preventDefault(); if (note.trim()) { setNotes((n) => [...n, { t, text: note.trim() }].sort((a, b) => a.t - b.t)); setNote(""); } }}><label>Note at {fmt(t)}<input value={note} onChange={(e) => setNote(e.target.value)} placeholder="What do you notice here?" style={{ border: "1px solid #3c4043", background: "var(--k2)", color: "var(--kt)", borderRadius: 8, padding: "8px 10px" }} /></label><div className="g-act"><button className="pri" type="submit">Add note</button></div></form>}
               {notes.length > 0 && <ul className="g-drawer" style={{ marginTop: 10 }}>{notes.map((n, i) => <li key={i}><button onClick={() => { if (video.current) video.current.currentTime = n.t; }}><b>{fmt(n.t)}</b> {n.text}</button></li>)}</ul>}
-              {["research", "improve"].includes(view) && <p className="g-note" style={{ marginTop: 12 }}>Stage views need an analyzed video. Switch to the curated demonstration to explore them.</p>}
-              {(view === "experiment" || view === "economics") && <div style={{ marginTop: 12 }}>{view === "experiment" ? <Experiment /> : <Funnels />}</div>}
             </div>
           ) : (
-            <div className="g-fade" key={view}>
-              {view === "understand" && <Understand t={t} seek={seek} go={go} />}
-              {view === "research" && <Research t={t} seek={seek} />}
+            <div className="g-fade" key={view + sub}>
+              {view === "home" && (
+                <div className="g-stlight g-home">
+                  <h2 className="adt-q" style={{ textAlign: "left" }}>What are we creating today?</h2>
+                  <p className="g-quiet">Pick where to start. The workflow runs Brief, Create, Understand, Improve, Test.</p>
+                  <div className="adt-acts" style={{ marginTop: 16 }}>
+                    <button style={{ ["--c" as string]: "#4285F4" } as React.CSSProperties} onClick={() => go("brief")}><i /><b>Create an ad</b><span>Start from a product URL or a brief.</span></button>
+                    <button style={{ ["--c" as string]: "#188038" } as React.CSSProperties} onClick={() => go("understand", "narrative")}><i /><b>Analyze an ad</b><span>Open the Resilia case, or upload your own video.</span></button>
+                    <button style={{ ["--c" as string]: "#E37400" } as React.CSSProperties} onClick={() => go("understand", "research")}><i /><b>Research your audience</b><span>Synthetic perspectives on any scene.</span></button>
+                    <button style={{ ["--c" as string]: "#FF0033" } as React.CSSProperties} onClick={() => go("test", "plan")}><i /><b>Test your creative</b><span>Design an experiment and check economics.</span></button>
+                  </div>
+                  <p className="g-quiet" style={{ marginTop: 14 }}>{live ? "Live mode: you can upload a video under Understand." : "Curated demonstration case: the Resilia ad, reconstructed from memory."}</p>
+                </div>
+              )}
+              {view === "brief" && <BriefForm b={brief} set={setBrief} go={() => go("create")} />}
+              {view === "create" && <CreateView b={brief} back={() => go("brief")} next={() => go("understand", "narrative")} />}
+              {view === "understand" && <>
+                <div className="g-steps" role="group" aria-label="Understand views" style={{ marginBottom: 12 }}><button aria-pressed={sub !== "research"} onClick={() => setSub("narrative")}>Narrative analysis</button><button aria-pressed={sub === "research"} onClick={() => setSub("research")}>Audience research</button></div>
+                {sub === "research" ? <Research t={t} seek={seek} /> : <Understand t={t} seek={seek} go={(k) => { if (k === "research") setSub("research"); else go(k as Key); }} />}
+              </>}
               {view === "improve" && <Improve />}
-              {view === "experiment" && <Experiment />}
-              {view === "economics" && <Funnels />}
+              {view === "test" && <>
+                <div className="g-steps" role="group" aria-label="Test views" style={{ marginBottom: 12 }}>{[["plan", "Experiment plan"], ["economics", "Economics"], ["performance", "Performance"]].map(([k, l]) => <button key={k} aria-pressed={sub === k || (k === "plan" && !["economics", "performance"].includes(sub))} onClick={() => setSub(k)}>{l}</button>)}</div>
+                {sub === "economics" ? <Funnels /> : sub === "performance" ? <div className="g-stlight"><h3 className="g-h3">Real campaign performance</h3><p className="g-p">No campaign data is connected, so nothing is shown. When an advertiser connects a campaign, results would appear here next to the experiment plan.</p><p className="g-quiet">AdTube never shows invented results.</p></div> : <Experiment />}
+              </>}
             </div>
           )}
           {!live && needsAd && (
@@ -88,6 +110,7 @@ export default function Studio() {
         {right && (
           <aside className="g-side" aria-label="Research panel">
             <h2 className="g-sidehead">Research assistant</h2>
+            <p className="g-case">Case: the Resilia ad, reconstructed</p>
             <p className="g-quiet">{live ? "Not running." : "Prepared observations, each tied to a scene. Select one to jump there."}</p>
             {!live && <ul className="g-ol">{ALL_OBS.filter((o) => o.kind !== "fact" || o.scene.n === 5).map((o) => <li key={o.id}><button className={sel === o.id ? "on" : ""} onClick={() => { setSel(o.id); seek(o.scene.start); setPlaying(false); setView("understand"); }}><span className="ts">{fmt(o.scene.start)}</span> <span className={`g-pill ${o.kind === "interpretation" ? "i" : o.kind === "hypothesis" ? "h" : "f"}`}>{o.kind === "fact" ? "Observed" : o.kind === "interpretation" ? "Interpretation" : "Hypothesis"}</span>{o.text}</button></li>)}</ul>}
             {!live && <>

@@ -31,3 +31,11 @@ When these are produced (or supplied as the author's own screenshots), drop them
 
 ## F. Product photography (1+)
 `btv-product-bottle.webp`. Needs rights to show the real product and its label. Do not invent label text or benefits.
+
+## Section 02 ("What went wrong"), current state and gaps
+Four tiles. Tiles 1 and 2 are **original flat SVG illustrations** (`components/btv/Illus.tsx`): a family of four gathered with a fifth child standing apart, and an adult man embracing an older couple outside a family home. Tiles 3 and 4 are the licensed stand-in photographs (hospital corridor, garlic). The two styles do not match yet. Ideal replacement set, one consistent cinematic look, no on-screen text except the "~3:00" overlay:
+- `btv-wrong-01-family-photograph.webp`: white mother, father and two children close together; one Black child standing slightly apart. Exclusion through distance and posture, neutral expressions.
+- `btv-wrong-02-reunion-home.webp`: adult Black man reconnecting with his parents at a family home in an African setting. Dignified, warm, no stereotyped props.
+- `btv-wrong-03-medical-conversation.webp`: cinematic medical environment or a conversation about healthcare.
+- `btv-wrong-04-supplement-bottle.webp`: supplement bottle against a cinematic background, no real label text.
+Section 03 viewers (`Rooms.tsx`) are also illustrations. Realistic replacements: `btv-viewer-a-interested.webp`, `btv-viewer-b-curious.webp`.
