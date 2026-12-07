@@ -30,7 +30,7 @@
 .btv-reel { display: flex; gap: 14px; width: max-content; animation: btvReel 48s linear infinite; padding-left: 14px; }
 .btv-frame { width: clamp(150px, 17vw, 220px); flex: none; background: var(--dk3); border-radius: 6px; padding: 8px 8px 6px; position: relative; } .btv-frame::before, .btv-frame::after { content: ""; position: absolute; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, #121110 0 8px, transparent 8px 16px); opacity: .9; } .btv-frame::before { top: 2px; } .btv-frame::after { bottom: 14px; }
 .btv-frame span { display: block; margin-top: 6px; font: 11px var(--mono); color: #a8a294; }
-.btv-art { width: 100%; height: auto; display: block; border-radius: 3px; }
+.btv-art { width: 100%; height: auto; display: block; border-radius: 3px; aspect-ratio: 16 / 9; }
 @keyframes btvReel { to { transform: translateX(-50%); } }
 .btv-scan { position: absolute; top: 0; bottom: 0; left: 62%; width: 2px; background: var(--rd); box-shadow: 0 0 0 1px rgba(229,50,43,.25); }
 .btv-notes { position: absolute; left: calc(62% + 14px); bottom: 14px; width: min(260px, 34%); height: 22px; }

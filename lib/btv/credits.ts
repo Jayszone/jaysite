@@ -1,0 +1,10 @@
+// Stand-in photographs from Wikimedia Commons, used under their licenses. Credits are shown on the notes page.
+export const CREDITS = [
+  { key: "exclusion", title: "Cozy cabin living room with wooden interior.jpg", author: "Shixart1985", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Cozy_cabin_living_room_with_wooden_interior.jpg" },
+  { key: "time", title: "Empty apartment room with corner windows.jpg", author: "aismallard", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", page: "https://commons.wikimedia.org/wiki/File:Empty_apartment_room_with_corner_windows.jpg" },
+  { key: "emergency", title: "Corridor on the second level - NÄL hospital 1.jpg", author: "W.carter", license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", page: "https://commons.wikimedia.org/wiki/File:Corridor_on_the_second_level_-_N%C3%84L_hospital_1.jpg" },
+  { key: "reunion", title: "The sun goes down on the road (394293592).jpg", author: "Chris Eason from London", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:The_sun_goes_down_on_the_road_(394293592).jpg" },
+  { key: "product", title: "Garlic bulbs and cloves.jpg", author: "Ivar Leidus", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg" },
+  { key: "table", title: "Countertop in a white kitchen.jpg", author: "Rickson93", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Countertop_in_a_white_kitchen.jpg" },
+  { key: "offer", title: "Omega 3 capsules in a bottle (52715343808).jpg", author: "Jernej Furman from Slovenia", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Omega_3_capsules_in_a_bottle_(52715343808).jpg" },
+] as const;

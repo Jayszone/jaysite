@@ -3,6 +3,7 @@ import Link from "next/link";
 import "@/components/btv/btv.css";
 import { SOURCES } from "@/lib/btv/data";
 import { DEFAULTS, calc } from "@/lib/btv/econ";
+import { CREDITS } from "@/lib/btv/credits";
 export const metadata: Metadata = { title: "Research and strategy notes · Beyond the View", description: "The strategy, validation plan, metrics, architecture and sources behind Beyond the View." };
 const PIPE = ["Creative ingestion", "Multimodal processing", "Narrative representation", "Commercial and policy reasoning", "Research agents", "Creative alternatives", "Experiment design", "Performance feedback"];
 const usd = (n: number) => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
@@ -42,6 +43,10 @@ export default function Page() {
         <h2 className="btv-h3">Technical architecture</h2>
         <ol className="btv-pipe">{PIPE.map((p) => <li key={p}>{p}</li>)}</ol>
         <p className="btv-p"><b>Built in this site:</b> the studio, structured findings with evidence and uncertainty, audience templates, creative alternatives, the experiment planner and the economics calculator, on local demonstration data with unit tests. <b>Not built:</b> live multimodal analysis. It would call the Gemini API from a server route with a schema-validated response, use FFmpeg to extract frames and audio, keep keys server-side, enforce upload limits and delete media after analysis. Audience research and variant generation would be separate stages only where that measurably helps.</p>
+
+        <h2 className="btv-h3">Photo credits</h2>
+        <p className="btv-p">The frames are stand-in photographs of places and objects from Wikimedia Commons, graded to look like one film. They are not footage or stills from the advertisement, and they show no people.</p>
+        <ul className="btv-src">{CREDITS.map((c) => <li key={c.key}><a href={c.page} target="_blank" rel="noopener noreferrer">{c.title} ↗</a> by {c.author}, <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer">{c.license}</a>. Cropped and color graded.</li>)}</ul>
 
         <h2 className="btv-h3">Sources and limits</h2>
         <ul className="btv-src">{SOURCES.map(([t, u, n]) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer">{t} ↗</a> {n}</li>)}</ul>

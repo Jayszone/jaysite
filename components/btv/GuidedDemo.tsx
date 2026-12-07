@@ -14,7 +14,7 @@ export default function GuidedDemo() {
   return (
     <div className="btv-gd">
       <div className="btv-gd-top"><span style={{ font: "600 1.05rem var(--serif)", color: "#f1ece1" }}>Creative Intelligence Lab</span><span>Curated demonstration · prepared observations</span></div>
-      <div className="btv-stage"><Art kind={s.art} label={`Illustrated frame, scene ${s.n}: ${s.title}`} /><div className="btv-cap"><b>{fmt(t)}</b> {s.narration}</div>{s.product !== "none" && <span className="btv-prod">Product on screen</span>}</div>
+      <div className="btv-stage"><Art kind={s.art} label={`Stand-in photograph, scene ${s.n}: ${s.title}`} /><div className="btv-cap"><b>{fmt(t)}</b> {s.narration}</div>{s.product !== "none" && <span className="btv-prod">Product on screen</span>}</div>
       <div className="btv-gd-ctl">
         <input type="range" min={0} max={DURATION} step={1} value={t} onChange={(e) => setT(+e.target.value)} aria-label="Scrub the advertisement" aria-valuetext={`${fmt(t)} of ${fmt(DURATION)}, scene ${s.n}`} />
         <div className="btv-gd-lab"><span>0:00</span><span>{late ? <b>Product on screen</b> : `Product reveal at ${fmt(MARKERS.firstProduct)}`}</span><span>{fmt(DURATION)}</span></div>

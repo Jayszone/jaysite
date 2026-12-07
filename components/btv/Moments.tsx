@@ -29,8 +29,8 @@ export function Ecosystem() {
 export function Versus() {
   return (
     <div className="btv-vs">
-      <figure><Art kind="emergency" label="Illustrated frame from the original creative: a hospital corridor" /><figcaption><b>Original creative</b><span>4 minutes · Late product introduction</span></figcaption></figure>
-      <figure className="alt"><Art kind="product" label="Illustrated frame from the proposed alternative: the product on a kitchen counter" /><figcaption><b>Proposed alternative</b><span>30 seconds · Product-led narrative</span></figcaption></figure>
+      <figure><Art kind="emergency" label="Stand-in photograph for the original creative: a hospital corridor" /><figcaption><b>Original creative</b><span>4 minutes · Late product introduction</span></figcaption></figure>
+      <figure className="alt"><Art kind="product" label="Stand-in photograph for the proposed alternative: garlic bulbs and cloves" /><figcaption><b>Proposed alternative</b><span>30 seconds · Product-led narrative</span></figcaption></figure>
       <p className="btv-quiet" style={{ gridColumn: "1 / -1" }}>The alternative is a hypothesis. It goes through policy review first, then a controlled experiment decides. <Link href={`${BASE}/lab#experiment`} style={{ color: "inherit" }}>Plan the experiment →</Link></p>
     </div>
   );
