@@ -17,44 +17,43 @@ export type Scene = {
 
 export const DURATION = 240; // "approximately four minutes"
 export const SCENES: Scene[] = [
-  { id: "S1", n: 1, start: 0, end: 42, title: "A family photograph, and who is left out", art: "exclusion", emotion: "Hurt", product: "none",
-    description: "A family gathers for a photograph. One child stands outside the frame.", purpose: "Emotional hook. Builds sympathy for the protagonist.", relevance: "None visible. No product, brand or category cue.",
-    narration: "A child is left out of the family photo.",
+  { id: "S1", n: 1, start: 0, end: 40, title: "A family prepares for a photograph", art: "exclusion", emotion: "Anticipation", product: "none",
+    description: "A family gathers in a living room and arranges itself for a photograph.", purpose: "Emotional hook. Sets up a family and what is about to go wrong.", relevance: "None visible. No product, brand or category cue.",
+    narration: "A family gets ready for a photograph.",
     obs: [
       { id: "S1a", kind: "fact", text: "No product, brand or product category appears in this scene.", evidence: "Reconstruction from the author’s viewing.", uncertainty: "Low." },
       { id: "S1b", kind: "interpretation", text: "The scene works as an emotional hook. It gives no reason yet to think this is an advertisement for anything.", evidence: "Narrative structure of the scene.", uncertainty: "Medium." },
       { id: "S1c", kind: "hypothesis", text: "Viewers with no interest in the eventual category have little reason to stay, so anyone who does may be staying for the story.", evidence: "None yet. Needs campaign data.", uncertainty: "High.", next: "Test a version that signals the category in the first seconds." },
-      { id: "S1d", kind: "interpretation", text: "The storyline depicts discrimination. Depiction alone is not a policy problem. Whether it is used to exploit emotion is a judgment for a person.", evidence: "Scene content, as recalled.", uncertainty: "High.", tier: "contextual" },
     ] },
-  { id: "S2", n: 2, start: 42, end: 70, title: "Years pass", art: "time", emotion: "Wistful", product: "none",
-    description: "Time moves on. The child grows up, apart from the family.", purpose: "Bridges the story to the adult protagonist.", relevance: "None visible.",
+  { id: "S2", n: 2, start: 40, end: 75, title: "A child stands apart", art: "time", emotion: "Hurt", product: "none",
+    description: "One child is left outside the photograph.", purpose: "Builds sympathy and sets the story’s central wound.", relevance: "None visible.",
+    narration: "One child stands apart from the photograph.",
+    obs: [
+      { id: "S2a", kind: "fact", text: "Still no product or brand about 75 seconds in.", evidence: "Reconstruction from the author’s viewing.", uncertainty: "Low." },
+      { id: "S2b", kind: "interpretation", text: "The storyline depicts exclusion and discrimination. Depiction alone is not a policy problem. Whether it is used to exploit emotion is a judgment for a person.", evidence: "Scene content, as recalled.", uncertainty: "High.", tier: "contextual" },
+    ] },
+  { id: "S3", n: 3, start: 75, end: 120, title: "Years pass and the family drifts apart", art: "reunion", emotion: "Distance", product: "none",
+    description: "Time passes. The family is estranged.", purpose: "Bridges the story to adulthood and raises the cost of the rift.", relevance: "None visible.",
     narration: "Years later, the family is still apart.",
     obs: [
-      { id: "S2a", kind: "fact", text: "Still no product or brand appears, about 70 seconds in.", evidence: "Reconstruction from the author’s viewing.", uncertainty: "Low." },
-      { id: "S2b", kind: "hypothesis", text: "Every scene before the product asks the viewer to spend attention without knowing what is being advertised.", evidence: "Scene sequence.", uncertainty: "Medium.", tier: "optional", next: "Test an opening that names the product within five seconds." },
+      { id: "S3a", kind: "hypothesis", text: "Every scene before the product asks the viewer to spend attention without knowing what is being advertised.", evidence: "Scene sequence.", uncertainty: "Medium.", tier: "optional", next: "Test an opening that names the product within five seconds." },
+      { id: "S3b", kind: "hypothesis", text: "Fear and sadness are strong reasons to keep watching. They are not evidence of interest in buying.", evidence: "None. Needs campaign data.", uncertainty: "High." },
     ] },
-  { id: "S3", n: 3, start: 70, end: 118, title: "A family medical emergency", art: "emergency", emotion: "Fear", product: "none",
-    description: "A relative suffers a sudden cardiac event. The pace quickens.", purpose: "Raises the stakes and the urgency.", relevance: "None visible, but sets a heart-health frame.",
-    narration: "A relative has a heart emergency.",
+  { id: "S4", n: 4, start: 120, end: 180, title: "A hospital waiting area", art: "emergency", emotion: "Fear", product: "none",
+    description: "A relative is in hospital. Relatives wait.", purpose: "Raises the stakes and the urgency. The longest scene before the product.", relevance: "None visible, but sets a health frame.",
+    narration: "A relative is in hospital after a heart emergency.",
     obs: [
-      { id: "S3a", kind: "fact", text: "A cardiac emergency is dramatized before any product appears.", evidence: "Reconstruction from the author’s viewing.", uncertainty: "Low." },
-      { id: "S3b", kind: "interpretation", text: "Introducing a serious health event first could prime a viewer to read what follows as a remedy.", evidence: "Order of scenes.", uncertainty: "Medium.", tier: "contextual", next: "Have a reviewer check whether the story implies the product addresses the condition." },
-      { id: "S3c", kind: "hypothesis", text: "Fear is a strong reason to keep watching. It is not evidence of interest in buying.", evidence: "None. Needs campaign data.", uncertainty: "High." },
+      { id: "S4a", kind: "fact", text: "A cardiac emergency is dramatized before any product appears, and the product has still not appeared at 3:00.", evidence: "Reconstruction from the author’s viewing.", uncertainty: "Medium." },
+      { id: "S4b", kind: "interpretation", text: "Introducing a serious health event first could prime a viewer to read what follows as a remedy.", evidence: "Order of scenes.", uncertainty: "Medium.", tier: "contextual", next: "Have a reviewer check whether the story implies the product addresses the condition." },
+      { id: "S4c", kind: "interpretation", text: "The commercial purpose of the advertisement is not apparent for roughly the first three minutes.", evidence: "The author’s recollection.", uncertainty: "Medium." },
     ] },
-  { id: "S4", n: 4, start: 118, end: 180, title: "Reconnecting with family", art: "reunion", emotion: "Hope", product: "none",
-    description: "The protagonist reaches out to relatives. Two separate paths begin to meet.", purpose: "Builds toward a resolution.", relevance: "None visible. Longest scene before the product.",
-    narration: "The protagonist reconnects with family members.",
-    obs: [
-      { id: "S4a", kind: "fact", text: "This is the longest scene, and the product has still not appeared at 3:00.", evidence: "Reconstruction from the author’s viewing.", uncertainty: "Low." },
-      { id: "S4b", kind: "interpretation", text: "The commercial purpose of the advertisement is not apparent for roughly the first three minutes.", evidence: "The author’s recollection.", uncertainty: "Medium." },
-    ] },
-  { id: "S5", n: 5, start: 180, end: 205, title: "The supplement appears", art: "product", emotion: "Reassurance", product: "visible", relevance: "First product and brand appearance. First understandable value proposition.",
-    description: "A supplement bottle enters the story.", purpose: "Introduces the product and its promise.", narration: "The supplement is introduced.",
+  { id: "S5", n: 5, start: 180, end: 205, title: "A supplement bottle enters the story", art: "product", emotion: "Reassurance", product: "visible", relevance: "First product and brand appearance. First understandable value proposition.",
+    description: "A supplement is introduced into the story.", purpose: "Introduces the product and its promise.", narration: "The supplement is introduced.",
     obs: [
       { id: "S5a", kind: "fact", text: "The product and brand first appear here, about 3:00 in.", evidence: "Reconstruction from the author’s viewing.", uncertainty: "Medium. Timing is recalled." },
-      { id: "S5b", kind: "interpretation", text: "Placing the product right after a cardiac storyline could imply it helps with heart conditions. The link is implied, not stated.", evidence: "Order and proximity of scenes.", uncertainty: "High.", tier: "review", next: "Check any health statement against substantiation and the policies in the source list." },
+      { id: "S5b", kind: "interpretation", text: "Placing the product right after a hospital storyline could imply it helps with heart conditions. The link is implied, not stated.", evidence: "Order and proximity of scenes.", uncertainty: "High.", tier: "review", next: "Check any health statement against substantiation and the policies in the source list." },
     ] },
-  { id: "S6", n: 6, start: 205, end: 240, title: "Reconciliation and the commercial message", art: "table", emotion: "Warmth", product: "visible", relevance: "Calls to action and offers. Product tied to the happy ending.",
+  { id: "S6", n: 6, start: 205, end: 240, title: "Reconciliation and the product message", art: "table", emotion: "Warmth", product: "visible", relevance: "Calls to action and offers. Product tied to the happy ending.",
     description: "The family comes together. A commercial message follows.", purpose: "Resolves the story and asks for the sale.", narration: "The family reconciles. The offer is presented.",
     obs: [
       { id: "S6a", kind: "fact", text: "A call to action appears in this scene.", evidence: "Reconstruction from the author’s viewing.", uncertainty: "Medium. Exact time is recalled." },
@@ -70,12 +69,12 @@ export const sceneAt = (t: number) => SCENES.find((s) => t >= s.start && t < s.e
 export const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
 // ---------- audience archetypes ----------
-export type Archetype = { id: string; name: string; familiarity: "none" | "some" | "high"; motivation: "routine" | "curious" | "bargain" | "none"; interests: "cardio" | "wellness" | "other"; price: "low" | "mid" | "high"; brand: "unknown" | "known"; stage: "unaware" | "considering" | "ready" };
+export type Archetype = { blurb?: string; context?: string; goal?: string;  id: string; name: string; familiarity: "none" | "some" | "high"; motivation: "routine" | "curious" | "bargain" | "none"; interests: "cardio" | "wellness" | "other"; price: "low" | "mid" | "high"; brand: "unknown" | "known"; stage: "unaware" | "considering" | "ready" };
 export const PRESETS: Archetype[] = [
-  { id: "shopper", name: "Existing category shopper", familiarity: "high", motivation: "routine", interests: "cardio", price: "mid", brand: "known", stage: "ready" },
-  { id: "curious", name: "Curious but unfamiliar", familiarity: "none", motivation: "curious", interests: "wellness", price: "mid", brand: "unknown", stage: "unaware" },
-  { id: "price", name: "Price-sensitive shopper", familiarity: "some", motivation: "bargain", interests: "wellness", price: "high", brand: "unknown", stage: "considering" },
-  { id: "low", name: "Low-relevance viewer", familiarity: "none", motivation: "none", interests: "other", price: "mid", brand: "unknown", stage: "unaware" },
+  { id: "shopper", name: "Category shopper", blurb: "Already buys supplements and compares brands.", context: "Shopping for a daily routine.", goal: "Wants to know what is different about this one.", familiarity: "high", motivation: "routine", interests: "cardio", price: "mid", brand: "known", stage: "ready" },
+  { id: "curious", name: "Curious newcomer", blurb: "Doesn’t know the category. Stopped for the story.", context: "Watching a comedy video.", goal: "Neither looking for nor against a purchase.", familiarity: "none", motivation: "curious", interests: "wellness", price: "mid", brand: "unknown", stage: "unaware" },
+  { id: "price", name: "Value-conscious shopper", blurb: "Compares prices and waits for an offer.", context: "Checking cost before anything else.", goal: "Wants a clear offer and a fair price.", familiarity: "some", motivation: "bargain", interests: "wellness", price: "high", brand: "unknown", stage: "considering" },
+  { id: "low", name: "Low-relevance viewer", blurb: "Has no need for the product.", context: "Passing through a video break.", goal: "No purchase intent.", familiarity: "none", motivation: "none", interests: "other", price: "mid", brand: "unknown", stage: "unaware" },
 ];
 export const QUESTIONS = ["What is being advertised?", "When does the product become understandable?", "What is the main value proposition?", "What might motivate me to keep watching?", "What could reduce my trust?", "What remains unclear?", "What alternative direction is worth testing?"] as const;
 
@@ -125,3 +124,22 @@ export const SOURCES: [string, string, string][] = [
   ["Google Ads policy: Unreliable claims", "https://support.google.com/adspolicy/answer/15936857", "Policy context for misleading information. Not applied automatically to any ad here."],
   ["Product page supplied by the author", "https://resilia.shop/products/resilia-aged-odorless-garlic", "Read 2026-12-07. The page makes health statements marked with a dagger. I cannot confirm the advertisement in this project was made or approved by that company, and no finding here is about the company."],
 ];
+
+// ---------- research: what each synthetic participant might say about a scene. Templated, not model output. ----------
+export const SCENE_QS = ["What is being advertised?", "What has captured your attention?", "What is unclear?", "Does this message establish trust?", "What would you want to know next?"] as const;
+type SQ = Record<(typeof SCENE_QS)[number], string>;
+export const SCENE_ANS: Record<string, { pre: SQ; post: SQ }> = {
+  shopper: {
+    pre: { "What is being advertised?": "Nothing yet. I suspect something in the wellness space, but the story hasn’t said.", "What has captured your attention?": "The family story. It’s well told, but I keep waiting for the point.", "What is unclear?": "What I’m being offered, and why this story is attached to it.", "Does this message establish trust?": "Not yet. A long story with no product makes me look for the catch.", "What would you want to know next?": "What the product is and what it costs." },
+    post: { "What is being advertised?": "A supplement. Now I know what it is.", "What has captured your attention?": "The product, finally, and whether it’s for what I already take.", "What is unclear?": "What it does in plain terms, and how it differs from what I buy now.", "Does this message establish trust?": "Mixed. The story made me feel something, but I want facts before I buy.", "What would you want to know next?": "The ingredients, the dose and independent evidence." } },
+  curious: {
+    pre: { "What is being advertised?": "No idea yet. It feels like a short film.", "What has captured your attention?": "Wanting to know what happens to the child and the family.", "What is unclear?": "Why I’m watching this at all.", "Does this message establish trust?": "Neutral. It’s emotional, but I’m not being asked for anything yet.", "What would you want to know next?": "How the story ends." },
+    post: { "What is being advertised?": "A supplement, tied to the story.", "What has captured your attention?": "The shift from story to sale. It feels abrupt.", "What is unclear?": "Whether the product has anything to do with what I just watched.", "Does this message establish trust?": "Lower. The story earned my attention, and now it’s selling.", "What would you want to know next?": "Whether the story was real." } },
+  price: {
+    pre: { "What is being advertised?": "Nothing yet.", "What has captured your attention?": "The story, though I’m aware of how long this ad has been running.", "What is unclear?": "Whether there’s an offer at the end.", "Does this message establish trust?": "Neutral so far.", "What would you want to know next?": "What it costs." },
+    post: { "What is being advertised?": "A supplement.", "What has captured your attention?": "Any price, discount or offer.", "What is unclear?": "What I get for the money, and how it compares with cheaper options.", "Does this message establish trust?": "It depends on the offer terms being clear.", "What would you want to know next?": "Price, what’s included and the return policy." } },
+  low: {
+    pre: { "What is being advertised?": "Nothing yet. I’m following the family conflict, not evaluating a product.", "What has captured your attention?": "The family conflict.", "What is unclear?": "Nothing. It’s a story.", "Does this message establish trust?": "Not relevant yet.", "What would you want to know next?": "How it ends." },
+    post: { "What is being advertised?": "A supplement, which I’m not looking for.", "What has captured your attention?": "Nothing about the product.", "What is unclear?": "Why this was shown to me.", "Does this message establish trust?": "Low. It doesn’t connect to anything I need.", "What would you want to know next?": "Nothing. I’d likely move on." } },
+};
+export const sceneAnswers = (archetypeId: string, sceneStart: number) => SCENE_ANS[archetypeId]?.[sceneStart >= MARKERS.firstProduct ? "post" : "pre"];

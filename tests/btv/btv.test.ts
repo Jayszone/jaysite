@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SCENES, DURATION, MARKERS, sceneAt, interpret, PRESETS, QUESTIONS, VARIANTS } from "../../lib/btv/data";
+import { sceneAnswers, SCENE_QS, SCENES, DURATION, MARKERS, sceneAt, interpret, PRESETS, QUESTIONS, VARIANTS } from "../../lib/btv/data";
 import { calc, DEFAULTS } from "../../lib/btv/econ";
 import { plan, GUARDRAILS } from "../../lib/btv/experiment";
 
@@ -46,4 +46,9 @@ test("experiment plan blocks an uncleared original and never invents results", (
 });
 test("variants never put the product next to a medical event", () => {
   for (const v of VARIANTS) { assert.ok(v.claims.length >= 3); assert.ok(!/cardiac|emergency/i.test(v.script.map((s) => s[1]).join(" "))); }
+});
+
+test("every participant answers every scene question before and after the product appears", () => {
+  for (const id of ["shopper", "curious", "price", "low"]) for (const t of [0, 100, 190, 230]) { const a = sceneAnswers(id, t)!; for (const q of SCENE_QS) assert.ok(a[q].length > 5, `${id} ${t} ${q}`); }
+  assert.notEqual(sceneAnswers("shopper", 10)!["What is unclear?"], sceneAnswers("shopper", 190)!["What is unclear?"]);
 });
