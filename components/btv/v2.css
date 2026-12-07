@@ -289,3 +289,4 @@
 @media (max-width: 600px) { .g-wimg { aspect-ratio: 4 / 3; border-radius: 16px; } .g-wcap { font-size: .95rem; padding: 10px 12px; left: 8px; right: 8px; bottom: 8px; } .g-wimg .g-big { font-size: 2.6rem; top: 36px; } }
 .g-wlist button span { color: var(--fg); } .g-wlist button span b { display: block; }
 @media (max-width: 600px) { .g-wimg { aspect-ratio: 16 / 11; } .g-wimg img:first-of-type { object-position: 82% 30%; } }
+.g-ring { position: absolute; left: 69%; width: 28%; top: 21%; height: 79%; border-radius: 18px; box-shadow: 0 0 0 3px var(--rd); pointer-events: none; } @media (max-width: 600px) { .g-ring { display: none; } }
