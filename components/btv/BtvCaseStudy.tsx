@@ -58,9 +58,12 @@ export default function BtvCaseStudy() {
 
         <section className="g-chapter" id="adtube" aria-labelledby="adtube-h2" style={{ paddingTop: "clamp(72px, 10vw, 144px)" }}>
           <p className="g-eyebrow g-eyebrow-lg">04 · MY PROPOSAL · ADTUBE</p>
-          <h2 id="adtube-h2" className="g-h2 g-meet" style={{ margin: "10px 0 16px" }}><span className="g-spark" aria-hidden="true">✨</span> Meet AdTube. <span className="g-spark s2" aria-hidden="true">✨</span><span className="g-spark s3" aria-hidden="true">✨</span></h2>
-          <p className="g-p" style={{ maxWidth: "46rem" }}>AdTube is a proposed AI-powered creative studio for YouTube advertisers to create, analyze, refine and test their ads.</p>
-          <p className="g-p" style={{ maxWidth: "46rem", marginBottom: 28 }}>Designed primarily for small and medium-sized businesses, it brings Google’s AI capabilities and advertising intelligence together to help businesses create more effective ads without the need for expensive creative agencies.</p>
+          <div className="g-meetrow">
+          <h2 id="adtube-h2" className="g-h2 g-meet" style={{ margin: 0 }}><span className="g-spark" aria-hidden="true">✨</span> Meet AdTube. <span className="g-spark s2" aria-hidden="true">✨</span><span className="g-spark s3" aria-hidden="true">✨</span></h2>
+          <div><p className="g-p" style={{ maxWidth: "none", margin: "0 0 12px" }}>AdTube is a proposed AI-powered creative studio for YouTube advertisers to create, analyze, refine and test their ads.</p>
+          <p className="g-p" style={{ maxWidth: "none", margin: 0 }}>Designed primarily for small and medium-sized businesses, it brings Google’s AI capabilities and advertising intelligence together to help businesses create more effective ads without the need for expensive creative agencies.</p></div>
+          </div>
+          <div style={{ height: 28 }} />
           <AdTubeHero />
           <h3 id="adtube-h" className="g-h2" style={{ marginTop: "clamp(64px, 9vw, 120px)", fontSize: "clamp(2rem, 1.2rem + 2.4vw, 3.2rem)" }}>See AdTube in action</h3>
           <div style={{ marginTop: 18 }}><Demo /></div>
