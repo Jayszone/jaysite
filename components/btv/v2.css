@@ -199,3 +199,12 @@
 .g-shot { margin: 32px 0 0; max-width: 1100px; } .g-shotimg { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #fff; line-height: 0; } .g-shotimg img { width: 100%; height: auto; display: block; }
 .g-focus { position: absolute; left: .7%; top: 11.4%; width: 70.2%; height: 86.4%; border-radius: 12px; box-shadow: 0 0 0 3px var(--rd), 0 0 0 9999px rgba(255,255,255,.28); pointer-events: none; } .g-focus b { position: absolute; left: 12px; top: -1px; translate: 0 -100%; background: var(--rdt); color: #fff; font: 600 11px var(--mono); line-height: 1.4; padding: 3px 8px; border-radius: 4px 4px 0 0; }
 .g-shot figcaption { margin-top: 10px; max-width: 46rem; }
+/* section 01 composition: copy beside the real capture, same dark frame as every other product surface */
+.g-open { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr); gap: clamp(24px, 4vw, 64px); align-items: center; } @media (max-width: 1000px) { .g-open { grid-template-columns: 1fr; } }
+.g-open .g-head2 .g-h2 { max-width: 14ch; } .g-open .g-p { max-width: 28rem; }
+.g-shot { margin: 0; max-width: none; } .g-shot .g-ws { border-radius: 20px; } .g-shotimg { border: 0; border-radius: 0; line-height: 0; }
+.g-focus { box-shadow: 0 0 0 3px var(--rd); left: .9%; top: 11.8%; width: 69.8%; height: 86%; } .g-shotcap { padding: 10px 16px 14px; background: var(--k1); color: #bdc1c6; font-size: 12.5px; line-height: 1.45; }
+.g-seq { margin: clamp(36px, 5vw, 64px) 0 16px; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); display: flex; gap: 10px; align-items: center; } .g-seq span { color: var(--rd); font-size: 18px; }
+.g-enc { max-width: none; margin-inline: 0; } @media (min-width: 1000px) { .g-enc .g-stage { aspect-ratio: 2.1 / 1; } }
+.g-focus b { left: auto; right: 10px; top: 10px; translate: none; border-radius: 4px; }
+@media (max-width: 600px) { .g-focus b { font-size: 9px; right: 6px; top: 6px; padding: 2px 5px; } }

@@ -23,16 +23,23 @@ export default function BtvCaseStudy() {
         <ChapterNav />
 
         <section className="g-chapter first" id="tension" aria-labelledby="tension-h">
-          <Head n="01" id="tension" label="THE TENSION" title="It took three minutes to find out what I was being sold." h1 />
-          <p className="g-p">I was watching a comedy video on YouTube when an apparently AI-generated advertisement caught my attention. I almost skipped it. Instead, I stayed out of curiosity, not because I wanted the product.</p>
-          <figure className="g-shot">
-            <div className="g-shotimg">
-              <img src="/btv-real-screenshot.webp" width={1600} height={734} alt="Screenshot of a YouTube watch page. An ad plays in the video area: a heavyset man in a brown jacket and yellow tie sits alone at a dining table with a glass of red wine. A sponsored card reads Support Your Body’s Natural Circulation, resilia.shop, with a Visit site button and a Skip button. The sidebar shows the same sponsored card." loading="eager" decoding="async" />
-              <span className="g-focus" aria-hidden="true"><b>The ad</b></span>
+          <div className="g-open">
+            <div>
+              <Head n="01" id="tension" label="THE TENSION" title="It took three minutes to find out what I was being sold." h1 />
+              <p className="g-p">I was watching a comedy video on YouTube when an apparently AI-generated advertisement caught my attention. I almost skipped it. Instead, I stayed out of curiosity, not because I wanted the product.</p>
             </div>
-            <figcaption className="g-quiet">A real screenshot from the YouTube ad that sparked this project. Shown as captured, cropped to remove the browser. This project makes no claim about the advertiser.</figcaption>
-          </figure>
-          <h2 className="g-h3 g-sp" style={{ maxWidth: "30rem" }}>The rest of the ad, reconstructed from memory.</h2>
+            <figure className="g-shot">
+              <div className="g-ws">
+                <div className="g-ws-top"><b>A real capture</b><span>YOUTUBE · SPONSORED AD</span></div>
+                <div className="g-shotimg">
+                  <img src="/btv-real-screenshot.webp" width={1600} height={734} alt="Screenshot of a YouTube watch page. An ad plays in the video area: a heavyset man in a brown jacket and yellow tie sits alone at a dining table with a glass of red wine. A sponsored card reads Support Your Body’s Natural Circulation, resilia.shop, with a Visit site button and a Skip button. The sidebar shows the same sponsored card." loading="eager" decoding="async" />
+                  <span className="g-focus" aria-hidden="true"><b>The ad</b></span>
+                </div>
+                <figcaption className="g-shotcap">A real screenshot from the YouTube ad that sparked this project. Shown as captured, with the browser cropped out. No claim is made about the advertiser.</figcaption>
+              </div>
+            </figure>
+          </div>
+          <p className="g-seq" aria-hidden="true"><span>↓</span> The rest of the ad, reconstructed from memory</p>
           <Encounter />
         </section>
 
