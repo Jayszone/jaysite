@@ -11,7 +11,7 @@ import Layers from "./Layers";
 import Roadmap from "./Roadmap";
 
 const BASE = "/work/beyond-the-view";
-const Eyebrow = ({ n, l }: { n: string; l: string }) => <p className="g-eyebrow">{n} · {l}</p>;
+const Eyebrow = ({ n, l }: { n: string; l: string }) => <p className="g-eyebrow g-eyebrow-lg">{n} · {l}</p>;
 const POINTS: [string[], string[]] = [
   ["A family prepares for a photograph.", "A child is excluded.", "Years of family estrangement."],
   ["A medical emergency.", "A reunion with his biological family.", "An aged garlic supplement is introduced."],

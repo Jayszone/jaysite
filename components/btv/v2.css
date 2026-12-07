@@ -292,3 +292,4 @@
 .g-ring { position: absolute; left: 69%; width: 28%; top: 21%; height: 79%; border-radius: 18px; box-shadow: 0 0 0 3px var(--rd); pointer-events: none; } @media (max-width: 600px) { .g-ring { display: none; } }
 .g-wstatic li > div { display: flex; gap: 16px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: color-mix(in srgb, var(--fg) 3%, var(--bg)); align-items: flex-start; line-height: 1.45; } .g-wstatic li > div i { font: 600 1.15rem var(--sans); font-style: normal; color: var(--fg); } .g-wstatic li > div span { display: grid; gap: 4px; font-size: 14.5px; color: var(--fg); } .g-wstatic li > div b { font: 700 1.1rem var(--sans); }
 .g-wrongsplit { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .g-wstage { position: sticky; top: 72px; } @media (max-width: 900px) { .g-wstage { position: static; } }
+@media (max-width: 900px) { .g-wrongsplit { grid-template-columns: 1fr; } .g-wstage { order: -1; position: static; } }
