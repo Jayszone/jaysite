@@ -1,9 +1,9 @@
 // Four concerns, all visible. One representative image with no text on it. The descriptions are the author's recollection and interpretation.
 const T = [
-  { n: "01", t: "Racial exclusion", d: "A Black child is deliberately excluded from a white family’s photograph. The advertisement uses racial discrimination and childhood rejection as an emotional hook to sell a supplement." },
-  { n: "02", t: "Cultural stereotypes", d: "The protagonist’s biological family is portrayed in a dusty, rural setting that appears to be in Africa. The contrast between the two families risks reinforcing reductive racial and cultural stereotypes." },
-  { n: "03", t: "Misleading healthcare narrative", d: "The advertisement portrays American doctors as deliberately keeping patients sick. It then implies that a garlic supplement contributes to recovery following a heart attack, raising concerns about unsupported medical claims." },
-  { n: "04", t: "Delayed product reveal", d: "Nearly three minutes of a four-minute advertisement are devoted to family conflict and reconciliation before the product becomes central to the story. The narrative captures attention without establishing clear commercial relevance." },
+  { n: "01", t: "Exploiting Racial Bias", d: "A Black child is deliberately excluded from a white family’s photograph. Racial discrimination and childhood rejection become emotional devices to sell a supplement." },
+  { n: "02", t: "Reinforcing Cultural Stereotypes", d: "The portrayal of the protagonist’s biological family relies on a reductive depiction of African living conditions, reinforcing potentially harmful cultural stereotypes." },
+  { n: "03", t: "Undermining Trust in Healthcare", d: "The narrative portrays American doctors as deliberately keeping patients sick while implying that a garlic supplement contributes to recovery following a heart attack." },
+  { n: "04", t: "Attention Without Commercial Intent", d: "The product becomes central to the narrative nearly three minutes into a four-minute advertisement. The story captures attention without establishing clear commercial relevance." },
 ] as const;
 export default function Wrong() {
   return (
