@@ -54,7 +54,7 @@ export default function Compare() {
       <div className="g-act" style={{ marginTop: 14 }}>
         <button className="g-ghost" onClick={() => { if (done) { setT(0); setOn(true); } else setOn(!on); }}>{done ? "↻ Replay" : on ? "❚❚ Pause" : "▶ Play"}</button>
       </div>
-      <p className="g-note" style={{ marginTop: 14 }}>Google already measures conversions separately from engagement. The opportunity explored here is earlier creative diagnosis and validation.</p>
+      <p className="g-note" style={{ marginTop: 14 }}>Google already measures engagement and conversions separately. This is a hypothesis about earlier creative validation, not a flaw in those metrics.</p>
     </div>
   );
 }

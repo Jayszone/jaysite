@@ -5,7 +5,7 @@ import { DEFAULTS, calc, type Camp } from "@/lib/btv/econ";
 const money = (n: number) => Number.isFinite(n) ? `$${Math.round(n).toLocaleString()}` : "n/a";
 const sq = (n: number, max: number) => `${Math.max(3, Math.sqrt(n / Math.max(max, 1e-9)) * 100)}%`;
 // Everything here is hypothetical. Bar widths use a square-root scale so small stages stay visible.
-export default function Funnels() {
+export default function Funnels({ compact = false }: { compact?: boolean }) {
   const [a, setA] = useState<Camp>(DEFAULTS[0]), [b, setB] = useState<Camp>({ ...DEFAULTS[1], conversion: DEFAULTS[0].conversion }), [adv, setAdv] = useState(false);
   const set = (f: Partial<Camp>, which: "a" | "b" | "both") => { if (which !== "b") setA((x) => ({ ...x, ...f })); if (which !== "a") setB((x) => ({ ...x, ...f })); };
   const R = [calc(a), calc(b)], max = R[0].impressions;
@@ -17,7 +17,7 @@ export default function Funnels() {
       <div className="g-sliders">
         <label>Distribution budget: <b>{money(a.budget)}</b><input type="range" min={1000} max={50000} step={500} value={a.budget} onChange={(e) => set({ budget: +e.target.value }, "both")} /></label>
         <label>Campaign B product exposure rate: <b>{Math.round(b.reachProduct * 100)}%</b><input type="range" min={0.02} max={0.9} step={0.01} value={b.reachProduct} onChange={(e) => set({ reachProduct: +e.target.value }, "b")} /></label>
-        <label>Purchase conversion rate: <b>{(a.conversion * 100).toFixed(2)}%</b><input type="range" min={0.001} max={0.03} step={0.0005} value={a.conversion} onChange={(e) => set({ conversion: +e.target.value }, "both")} /></label>
+        {!compact && <label>Purchase conversion rate: <b>{(a.conversion * 100).toFixed(2)}%</b><input type="range" min={0.001} max={0.03} step={0.0005} value={a.conversion} onChange={(e) => set({ conversion: +e.target.value }, "both")} /></label>}
       </div>
       <div className="g-funs">
         {R.map((r, i) => (
@@ -32,7 +32,7 @@ export default function Funnels() {
       </div>
       <p className="g-quiet">Widths use a square-root scale so small stages stay visible. Contribution = revenue × margin − creative cost − media spend. CAC includes creative cost.</p>
       <button className="g-link" style={{ marginTop: 12 }} aria-expanded={adv} onClick={() => setAdv(!adv)}>{adv ? "Hide" : "Show"} advanced settings</button>
-      {adv && <div className="g-adv g-fade">{C.map((c, i) => { const w = i ? "b" : "a"; return (<fieldset key={i}><legend>Campaign {i ? "B" : "A"}</legend>
+      {adv && <div className="g-adv g-fade">{compact && <label style={{ gridColumn: "1 / -1" }}>Purchase conversion rate: {(a.conversion * 100).toFixed(2)}%<input type="range" min={0.001} max={0.03} step={0.0005} value={a.conversion} onChange={(e) => set({ conversion: +e.target.value }, "both")} /></label>}{C.map((c, i) => { const w = i ? "b" : "a"; return (<fieldset key={i}><legend>Campaign {i ? "B" : "A"}</legend>
         <Num label="Creative cost ($)" v={c.creativeCost} k="creativeCost" w={w} step={100} /><Num label="Cost per paid view ($)" v={c.cpv} k="cpv" w={w} step={0.005} /><Num label="View rate (0–1)" v={c.viewRate} k="viewRate" w={w} step={0.01} />{!i && <Num label="Product exposure (0–1)" v={c.reachProduct} k="reachProduct" w="a" step={0.01} />}<Num label="Order value ($)" v={c.aov} k="aov" w={w} step={1} /><Num label="Margin (0–1)" v={c.margin} k="margin" w={w} step={0.05} /></fieldset>); })}</div>}
     </div>
   );

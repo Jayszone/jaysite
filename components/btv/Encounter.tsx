@@ -35,7 +35,7 @@ export default function Encounter() {
         <div className="g-scrub" style={{ paddingBottom: 0 }}><input type="range" min={0} max={DURATION} step={1} value={Math.floor(t)} onChange={(e) => { seek(+e.target.value); setPlaying(false); }} aria-label="Scrub the reconstructed advertisement" aria-valuetext={`${fmt(t)} of ${fmt(DURATION)}, scene ${scene.n}`} /></div>
         <div className="g-tl" style={{ ["--p" as string]: t / DURATION } as React.CSSProperties}>
           <div className="g-lyr"><span>{fmt(t)}</span><div className="g-trk">{SCENES.map((s) => <button key={s.id} className={s.id === scene.id ? "on" : ""} style={{ left: pct(s.start), width: pct(s.end - s.start) }} onClick={() => { seek(s.start); setPlaying(false); }} aria-label={`Scene ${s.n}: ${s.title}, ${fmt(s.start)}`}>{s.n}</button>)}</div></div>
-          <div className="g-head" />
+          <span className="g-mark" style={{ left: "calc(1rem + 5.5rem + (100% - 2rem - 5.5rem) * 0.75)" }}><b>3:00</b> Product reveal</span><div className="g-head" />
         </div>
         <div className="g-films" role="group" aria-label="Six scenes of the reconstruction">{SCENES.map((s) => <button key={s.id} className={s.id === scene.id ? "on" : ""} onClick={() => { seek(s.start); setPlaying(false); }} aria-label={`Scene ${s.n}: ${s.title}`}><Art kind={s.art} /><span>{s.n} · {fmt(s.start)}</span></button>)}</div>
         <div className="g-act" style={{ padding: "0 16px 16px", background: "var(--k1)" }}>
