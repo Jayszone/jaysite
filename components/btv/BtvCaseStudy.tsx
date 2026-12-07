@@ -6,7 +6,8 @@ import Compare from "./Compare";
 import Consequences from "./Consequences";
 import Funnels from "./Funnels";
 import AdTubeHero from "./AdTubeHero";
-import AdTubeStart from "./AdTubeStart";
+import Workflow from "./Workflow";
+import ResiliaCase from "./ResiliaCase";
 import Layers from "./Layers";
 import Roadmap from "./Roadmap";
 
@@ -61,9 +62,10 @@ export default function BtvCaseStudy() {
           <p className="g-p" style={{ maxWidth: "none" }}>AdTube is a proposed AI-powered creative studio for YouTube advertisers to create, analyze, refine and test their ads.</p>
           <p className="g-p" style={{ maxWidth: "none", marginBottom: 28 }}>Designed primarily for small and medium-sized businesses, it brings Google’s AI capabilities and advertising intelligence together to help businesses create more effective ads without the need for expensive creative agencies.</p>
           <AdTubeHero />
-          <h3 id="adtube-h" className="g-h2" style={{ marginTop: "clamp(64px, 9vw, 120px)", fontSize: "clamp(2rem, 1.2rem + 2.4vw, 3.2rem)" }}>From an idea to an advertisement.</h3>
-          <p className="g-p" style={{ margin: "8px 0 20px" }}>Start with a product or an existing advertisement. AdTube helps you create, understand, refine and test your creative.</p>
-          <AdTubeStart />
+          <h3 id="adtube-h" className="g-h2" style={{ marginTop: "clamp(64px, 9vw, 120px)", fontSize: "clamp(2rem, 1.2rem + 2.4vw, 3.2rem)" }}>How AdTube works.</h3>
+          <p className="g-p" style={{ margin: "8px 0 24px" }}>A creative intelligence workflow for YouTube advertisers.</p>
+          <Workflow />
+          <div style={{ marginTop: "clamp(40px, 6vw, 72px)" }}><ResiliaCase /></div>
           <div className="g-cta g-ctabig"><Link className="g-btn" href={`${BASE}/studio`}>Open AdTube Studio</Link><span className="g-quiet">Brief → Create → Understand → Improve → Test</span></div>
         </section>
 
