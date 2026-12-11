@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { sceneAnswers, SCENE_QS, SCENES, DURATION, MARKERS, sceneAt, interpret, PRESETS, QUESTIONS, VARIANTS } from "../../lib/btv/data";
-import { calc, DEFAULTS } from "../../lib/btv/econ";
+import { calc, DEFAULTS, breakEvenReach } from "../../lib/btv/econ";
 import { plan, GUARDRAILS } from "../../lib/btv/experiment";
 
 test("scenes are contiguous and cover the whole advertisement", () => {
@@ -62,4 +62,16 @@ test("create: draft names the product in the first beat, scales to duration and 
 test("create: health-claim words are flagged for review", () => {
   assert.deepEqual(healthFlags("supports heart health and helps prevent disease").sort(), ["disease", "heart", "prevent"].sort());
   assert.equal(draft({ ...EMPTY, product: "garlic for circulation" }).blocked, true);
+});
+
+test("economics: both campaigns share one conversion rate, so B differs only by exposure and creative cost", () => {
+  assert.equal(DEFAULTS[0].conversion, DEFAULTS[1].conversion);
+  const a = calc(DEFAULTS[0]), b = calc(DEFAULTS[1]);
+  assert.equal(Math.round(b.cac), 28); assert.equal(Math.round(b.revenue), 18667); assert.equal(Math.round(b.contribution), -1800);
+  assert.equal(Math.round(b.contribution - a.contribution), 5500);
+});
+test("economics: break-even exposure reaches zero contribution", () => {
+  const r = breakEvenReach(DEFAULTS[1])!; assert.ok(r > 0.35 && r < 0.5);
+  assert.ok(Math.abs(calc({ ...DEFAULTS[1], reachProduct: r }).contribution) < 1);
+  assert.equal(breakEvenReach({ ...DEFAULTS[1], cpv: 0 }), null);
 });

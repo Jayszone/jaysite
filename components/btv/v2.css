@@ -394,3 +394,4 @@
 .btt .btt-ad small { font: 600 clamp(8px, 1.1vw, 11px) var(--mono); text-transform: uppercase; letter-spacing: .05em; color: #5F6368; margin: 0; }
 .btt .btt-arrow { color: #C5001F; }
 .btt .btt-ad > small { font-size: clamp(8px, 1.1vw, 11px) !important; line-height: 1.2; }
+.g-verdict { font: 400 clamp(1.1rem, 1rem + .5vw, 1.4rem) var(--serif); margin: 4px 0 14px; color: #202124; border-left: 3px solid var(--am); padding-left: 14px; max-width: none; }

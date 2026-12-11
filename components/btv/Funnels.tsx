@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { DEFAULTS, calc, type Camp } from "@/lib/btv/econ";
+import { DEFAULTS, calc, breakEvenReach, type Camp } from "@/lib/btv/econ";
 
 const money = (n: number) => Number.isFinite(n) ? `$${Math.round(n).toLocaleString()}` : "n/a";
 const sq = (n: number, max: number) => `${Math.max(3, Math.sqrt(n / Math.max(max, 1e-9)) * 100)}%`;
@@ -30,6 +30,7 @@ export default function Funnels({ compact = false }: { compact?: boolean }) {
           </section>
         ))}
       </div>
+      {(() => { const d = R[1].contribution - R[0].contribution, be = breakEvenReach(b); return <p className="g-verdict" role="status">{d > 0 ? `Campaign B cuts the loss by ${money(d)}` : `Campaign B does ${money(-d)} worse`}{R[1].contribution < 0 ? `, and still loses ${money(-R[1].contribution)}.` : " and ends positive."}{R[1].contribution < 0 && be !== null && be <= 1 ? ` It would break even at about ${Math.round(be * 100)}% product exposure. Repeat purchases, lifetime value and a lower cost per view could also get it there. None of those are modeled here.` : ""}</p>; })()}
       <p className="g-quiet">Widths use a square-root scale so small stages stay visible. Contribution = revenue × margin − creative cost − media spend. CAC includes creative cost.</p>
       <button className="g-link" style={{ marginTop: 12 }} aria-expanded={adv} onClick={() => setAdv(!adv)}>{adv ? "Hide" : "Show"} advanced settings</button>
       {adv && <div className="g-adv g-fade">{compact && <label style={{ gridColumn: "1 / -1" }}>Purchase conversion rate: {(a.conversion * 100).toFixed(2)}%<input type="range" min={0.001} max={0.03} step={0.0005} value={a.conversion} onChange={(e) => set({ conversion: +e.target.value }, "both")} /></label>}{C.map((c, i) => { const w = i ? "b" : "a"; return (<fieldset key={i}><legend>Campaign {i ? "B" : "A"}</legend>
