@@ -1,5 +1,5 @@
 "use client";
-import Art from "./Art";
+import { useState } from "react";
 import { draft, healthFlags, type Brief } from "@/lib/btv/create";
 
 export function BriefForm({ b, set, go }: { b: Brief; set: (b: Brief) => void; go: () => void }) {
@@ -23,18 +23,33 @@ export function BriefForm({ b, set, go }: { b: Brief; set: (b: Brief) => void; g
     </div>
   );
 }
+
+// Example frames by tone. Curated cinematic pictures, not generated for the brief. Any text inside them is placeholder.
+const SETS: Record<Brief["tone"], string[]> = {
+  direct: ["/btv-dir-product.webp", "/btv-sb-cta.webp", "/btv-sb-context.webp", "/btv-dir-lifestyle.webp"],
+  warm: ["/btv-sb-context.webp", "/btv-dir-lifestyle.webp", "/btv-dir-story.webp", "/btv-dir-product.webp"],
+  playful: ["/btv-dir-story.webp", "/btv-dir-lifestyle.webp", "/btv-sb-context.webp", "/btv-dir-product.webp"],
+  informative: ["/btv-sb-opening.webp", "/btv-dir-product.webp", "/btv-sb-cta.webp", "/btv-sb-context.webp"],
+};
+const BEAT = ["Opening", "In use", "Reason to consider", "Call to action"];
 export function CreateView({ b, back, next }: { b: Brief; back: () => void; next: () => void }) {
-  const d = draft(b);
+  const d = draft(b), [i, setI] = useState(0), set = SETS[b.tone], cur = d.beats[i];
   return (
     <div className="g-stlight">
       <span className="g-pill h">Demonstration output · template, not a model</span>
       <h3 className="g-h3" style={{ marginTop: 8 }}>{d.summary}</h3>
       <p className="g-quiet">{d.source} Tone: {d.tone}</p>
       {d.blocked && <div className="g-block" role="alert"><b>Review needed before deployment</b><ul><li>Health-related wording was found: {d.flags.join(", ")}.</li><li>Any health statement needs substantiation and human policy review.</li></ul></div>}
-      <ol className="g-board" aria-label="Storyboard">{d.beats.map((x, i) => <li key={i} style={{ ["--i" as string]: i } as React.CSSProperties}><figure className={x.product ? "pd" : ""}><Art kind={x.art} /><figcaption><b>{x.t}{x.product ? " · product on screen" : ""}</b>{x.text}</figcaption></figure></li>)}</ol>
-      <h4 className="g-quiet" style={{ margin: "14px 0 4px", fontWeight: 700 }}>Script outline</h4>
+      <div className="cv">
+        <div className="cv-main g-fade" key={i}>
+          <span className="cv-frame"><img src={set[i]} alt={`Example frame for the ${BEAT[i].toLowerCase()} beat`} width={726} height={385} /><span className="g-tag" style={{ background: "rgba(0,0,0,.65)" }}>Example frame</span><span className="cv-tc">{cur.t}</span></span>
+          <div className="cv-cap"><small>Beat {i + 1} of 4 · {BEAT[i]}</small><b>{cur.text}</b></div>
+        </div>
+        <ol className="cv-strip" aria-label="Storyboard beats">{d.beats.map((x, k) => <li key={k}><button aria-pressed={i === k} onClick={() => setI(k)} aria-label={`Beat ${k + 1}: ${BEAT[k]}, ${x.t}`}><span><img src={set[k]} alt="" width={363} height={193} loading="lazy" /></span><i>{x.t}</i><b>{BEAT[k]}</b></button></li>)}</ol>
+      </div>
+      <h4 className="g-quiet" style={{ margin: "16px 0 4px", fontWeight: 700 }}>Script outline</h4>
       <ul className="g-script">{d.script.map(([t, x]) => <li key={t}><b>{t}</b><span>{x}</span></li>)}</ul>
-      <p className="g-quiet" style={{ marginTop: 12 }}>{d.note} Frames are stand-in photographs.</p>
+      <p className="g-quiet" style={{ marginTop: 12 }}>{d.note} Frames are example images, not made for this brief.</p>
       <div className="g-act" style={{ marginTop: 12 }}><button onClick={back} style={{ color: "#202124", borderColor: "#DADCE0" }}>← Edit brief</button><button className="pri" onClick={next} style={{ background: "#202124", color: "#fff", borderColor: "#202124" }}>Analyze this creative →</button></div>
     </div>
   );

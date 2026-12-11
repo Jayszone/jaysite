@@ -48,3 +48,6 @@ Section 02 is now a list of four concerns beside one large image that follows th
 
 ## Update: AdTube start screen
 `public/btv-ex-product.webp`, `btv-ex-lifestyle.webp`, `btv-ex-story.webp` are cropped from the author's ChatGPT mock (about 750 px wide). Two small logo marks were softened out of the lifestyle image. The lifestyle frame still shows a sportswear brand mark on the waistband; replace it with a clean original before wide sharing.
+
+## Update: studio visuals
+Understand now uses the four "What went wrong" images for scenes 1, 4, 5 and 6 and a crop of the first image for scene 2 (`btv-scene-apart.webp`). Scene 3 still uses a stand-in road photograph. Create and Improve use the curated direction and storyboard frames (`btv-dir-*.webp`, `btv-sb-*.webp`) as example frames, not generated for the brief. All are AI-generated or stand-ins and are labelled as such in the page.

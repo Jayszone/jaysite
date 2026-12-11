@@ -4,6 +4,7 @@ import Funnels from "./Funnels";
 import { Experiment, Improve, Research, Understand } from "./Stages";
 import { BriefForm, CreateView } from "./Create";
 import AdTube from "./Brand";
+import StudioHome from "./StudioHome";
 import { EMPTY, type Brief } from "@/lib/btv/create";
 import { DURATION, MARKERS, SCENES, SOURCE_NOTE, TIER, fmt, sceneAt } from "@/lib/btv/data";
 
@@ -46,12 +47,12 @@ export default function Studio() {
   const go = (k: Key, sb?: string) => { setView(k); if (sb) setSub(sb); setPlaying(false); };
   const needsAd = view === "understand";
   return (
-    <div className="g-studio" data-left={left} data-right={right}>
+    <div className={`g-studio${view === "home" ? " is-home" : ""}`} data-left={left} data-right={right && view !== "home"}>
       <header className="g-st-top">
         <AdTube size={17} tag />
         <div className="g-act" role="group" aria-label="Mode"><button aria-pressed={!live} onClick={() => setMode("demo")}>Curated demonstration</button><button aria-pressed={live} onClick={() => { setMode("live"); setPlaying(false); }}>Live analysis</button></div>
         <p className="g-quiet">{live ? "Live analysis · nothing is running" : "Curated demonstration · prepared findings, not live model output"}</p>
-        <div className="g-act" style={{ marginLeft: "auto" }}><button aria-pressed={left} onClick={() => setLeft(!left)}>Navigation</button><button aria-pressed={right} onClick={() => setRight(!right)}>Research panel</button></div>
+        <div className="g-act" style={{ marginLeft: "auto" }}><button aria-pressed={left} onClick={() => setLeft(!left)}>Navigation</button>{view !== "home" && <button aria-pressed={right} onClick={() => setRight(!right)}>Research panel</button>}</div>
       </header>
       <div className="g-st-grid">
         {left && (
@@ -73,19 +74,7 @@ export default function Studio() {
             </div>
           ) : (
             <div className="g-fade" key={view + sub}>
-              {view === "home" && (
-                <div className="g-stlight g-home">
-                  <h2 className="adt-q" style={{ textAlign: "left" }}>What are we creating today?</h2>
-                  <p className="g-quiet">Pick where to start. The workflow runs Brief, Create, Understand, Improve, Test.</p>
-                  <div className="adt-acts" style={{ marginTop: 16 }}>
-                    <button style={{ ["--c" as string]: "#4285F4" } as React.CSSProperties} onClick={() => go("brief")}><i /><b>Create an ad</b><span>Start from a product URL or a brief.</span></button>
-                    <button style={{ ["--c" as string]: "#188038" } as React.CSSProperties} onClick={() => go("understand", "narrative")}><i /><b>Analyze an ad</b><span>Open the Resilia case, or upload your own video.</span></button>
-                    <button style={{ ["--c" as string]: "#E37400" } as React.CSSProperties} onClick={() => go("understand", "research")}><i /><b>Research your audience</b><span>Synthetic perspectives on any scene.</span></button>
-                    <button style={{ ["--c" as string]: "#FF0033" } as React.CSSProperties} onClick={() => go("test", "plan")}><i /><b>Test your creative</b><span>Design an experiment and check economics.</span></button>
-                  </div>
-                  <p className="g-quiet" style={{ marginTop: 14 }}>{live ? "Live mode: you can upload a video under Understand." : "Curated demonstration case: the Resilia ad, reconstructed from memory."}</p>
-                </div>
-              )}
+              {view === "home" && <StudioHome onCreate={(b) => { setBrief(b); go("create"); }} onVideo={(f) => { if (file) URL.revokeObjectURL(file.url); setFile({ url: URL.createObjectURL(f), name: f.name }); setMode("live"); go("understand"); }} go={go} />}
               {view === "brief" && <BriefForm b={brief} set={setBrief} go={() => go("create")} />}
               {view === "create" && <CreateView b={brief} back={() => go("brief")} next={() => go("understand", "narrative")} />}
               {view === "understand" && <>
@@ -105,9 +94,9 @@ export default function Studio() {
               <div className="g-tl" style={{ ["--p" as string]: t / DURATION, flex: 1, background: "transparent" } as React.CSSProperties}><div className="g-lyr"><span>{fmt(t)}</span><div className="g-trk">{SCENES.map((s) => <button key={s.id} className={s.id === scene.id ? "on" : ""} style={{ left: pct(s.start), width: pct(s.end - s.start) }} onClick={() => { seek(s.start); setPlaying(false); }} aria-label={`Scene ${s.n}: ${s.title}`}>{s.n}</button>)}</div></div><div className="g-head" /></div>
             </div>
           )}
-          <p className="g-quiet" style={{ marginTop: 10 }}>{SOURCE_NOTE}</p>
+          {view !== "home" && <p className="g-quiet" style={{ marginTop: 10 }}>{SOURCE_NOTE}</p>}
         </div>
-        {right && (
+        {right && view !== "home" && (
           <aside className="g-side" aria-label="Research panel">
             <h2 className="g-sidehead">Research assistant</h2>
             <p className="g-case">Case: the Resilia ad, reconstructed</p>

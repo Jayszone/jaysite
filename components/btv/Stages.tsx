@@ -111,6 +111,9 @@ export function Research({ t, seek }: { t: number; seek: (t: number) => void }) 
 }
 
 /* ---------- 3. Improve ---------- */
+// Example frames for the proposed directions. Curated, not generated for this ad. Text inside the pictures is placeholder only.
+const IMG: Record<string, string> = { product: "/btv-sb-cta.webp", table: "/btv-sb-context.webp", time: "/btv-sb-opening.webp", reunion: "/btv-dir-story.webp", offer: "/btv-dir-product.webp" };
+const Fr = ({ k, alt = "" }: { k: string; alt?: string }) => <span className="g-fr"><img src={IMG[k] ?? IMG.product} alt={alt} width={726} height={385} loading="lazy" decoding="async" /></span>;
 const OPENINGS = ["table", "time", "product"] as const;
 export function Improve() {
   const [vi, setVi] = useState(0), [fx, setFx] = useState({ short: false, early: false, open: 0, claims: false, gen: 0 });
@@ -134,7 +137,7 @@ export function Improve() {
         <div className="g-chips" role="group" aria-label="Creative direction">{VARIANTS.map((x, i) => <button key={x.id} aria-pressed={vi === i} onClick={() => setVi(i)}>{x.name}</button>)}</div>
         <div className="g-vs">
           <figure><Frame si={0}><span className="g-tag red" style={{ top: 38 }}>Original</span></Frame><figcaption><b>Original · about four minutes</b><span>Late product introduction (about 3:00). Emotional narrative.</span></figcaption></figure>
-          <figure className="alt"><div className="g-stage g-grain" role="img" aria-label={`Proposed alternative, ${v.name}, opening frame. ${RECON}.`}><Art kind={frames[0].art} /><span className="g-tag" style={{ background: "var(--blt)" }}>Proposed · untested</span></div><figcaption><b>Proposed · {v.name} · {v.duration}</b><span>{v.rationale}</span></figcaption></figure>
+          <figure className="alt"><div className="g-stage g-grain" role="img" aria-label={`Proposed alternative, ${v.name}, opening frame. ${RECON}.`}><Fr k={frames[0].art} /><span className="g-tag" style={{ background: "var(--blt)" }}>Proposed · untested</span></div><figcaption><b>Proposed · {v.name} · {v.duration}</b><span>{v.rationale}</span></figcaption></figure>
         </div>
         <div className="g-chips" role="group" aria-label="Creative assistant">
           {[["short", "Shorten the narrative"], ["early", "Introduce the product earlier"], ["open", "Explore a different opening"], ["claims", "Review claims"], ["gen", "Generate a storyboard"]].map(([k, l]) => <button key={k} className="act" aria-pressed={k === "short" ? fx.short : k === "early" ? fx.early : k === "claims" ? fx.claims : undefined} onClick={() => act(k)}>{l}</button>)}
@@ -143,8 +146,8 @@ export function Improve() {
         {fx.claims && <ul className="g-claims g-fade" aria-label="Claims to review">{v.claims.map((c) => <li key={c}>{c}</li>)}</ul>}
         <h4 className="g-quiet" style={{ margin: "14px 0 4px", fontWeight: 700 }}>Proposed script · {v.name}</h4>
         <ul className="g-script">{v.script.map(([tm, tx]) => <li key={tm}><b>{tm}</b><span>{tx}</span></li>)}</ul>
-        <ol className="g-board" aria-label="Storyboard">{shown.map((f, i) => <li key={`${vi}-${f.t}-${f.art}-${i}`} style={{ ["--i" as string]: i } as React.CSSProperties}><figure className={f.product ? "pd" : ""}><Art kind={f.art} /><figcaption><b>{f.t}{f.product ? " · product on screen" : ""}</b>{f.text}</figcaption></figure></li>)}</ol>
-        <p className="g-quiet" style={{ marginTop: 12 }}>Proposed directions are hypotheses, not claims of better performance. Bracketed script text must be verified against the product label.</p>
+        <ol className="g-board g3" aria-label="Storyboard">{shown.map((f, i) => <li key={`${vi}-${f.t}-${f.art}-${i}`} style={{ ["--i" as string]: i } as React.CSSProperties}><figure className={f.product ? "pd" : ""}><Fr k={f.art} /><figcaption><b>{f.t}{f.product ? " · product on screen" : ""}</b>{f.text}</figcaption></figure></li>)}</ol>
+        <p className="g-quiet" style={{ marginTop: 12 }}>Example frames, not generated for this ad. Proposed directions are hypotheses, not claims of better performance. Bracketed script text must be verified against the product label.</p>
       </div>
     </div>
   );
