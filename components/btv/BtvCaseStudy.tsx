@@ -37,7 +37,6 @@ export default function BtvCaseStudy() {
             {POINTS.map((col, c) => <ol key={c} start={c * 3 + 1}>{col.map((t, i) => <li key={t}><i>{c * 3 + i + 1}</i>{t}</li>)}</ol>)}
           </div>
           <p className="g-p" style={{ marginTop: 24, fontFamily: "var(--serif)", fontSize: "1.4rem" }}>I almost skipped this advertisement. I stayed because I wanted to understand the story, not because I wanted the product.</p>
-                  <p className="g-p" style={{ marginTop: 24, fontFamily: "var(--serif)", fontSize: "1.4rem" }}>I almost skipped this advertisement. I stayed because I wanted to understand the story, not because I wanted the product.</p>
           <div className="g-essence">
             <small>THE PROBLEM</small>
             <p className="g-ess-big">AI makes ads cheap to make. But <mark>a view isn’t a customer.</mark></p>
