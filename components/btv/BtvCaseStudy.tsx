@@ -23,6 +23,16 @@ export default function BtvCaseStudy() {
       <div className="g-sheet">
         <ChapterNav />
 
+        <section className="g-tldr" aria-labelledby="tldr-h">
+          <h2 id="tldr-h" className="g-tldr-h">TL;DR</h2>
+          <dl>
+            <div><dt>The ad</dt><dd>I was watching a YouTube video when an ad came on. It looked AI-generated. It took three minutes to find out what it was selling.</dd></div>
+            <div><dt>What I think went wrong</dt><dd>It used racism and a family’s pain as a hook, leaned on cultural stereotypes, implied a garlic pill helps after a heart attack, and hid the product for three minutes.</dd></div>
+            <div><dt>Why it matters</dt><dd>AI makes ads cheap to make, but watching isn’t wanting. Advertisers can pay for views that never sell.</dd></div>
+            <div><dt>How I’d fix it</dt><dd>AdTube: a studio that checks an ad’s story, claims and audience before the money is spent, then tests it.</dd></div>
+          </dl>
+        </section>
+
         <section className="g-chapter first" id="tension" aria-labelledby="tension-h">
           <Eyebrow n="01" l="THE TENSION" />
           <h1 id="tension-h" className="g-h2" style={{ marginTop: 10 }}>Three minutes in, I still didn’t know what I was being sold.</h1>
@@ -37,11 +47,6 @@ export default function BtvCaseStudy() {
             {POINTS.map((col, c) => <ol key={c} start={c * 3 + 1}>{col.map((t, i) => <li key={t}><i>{c * 3 + i + 1}</i>{t}</li>)}</ol>)}
           </div>
           <p className="g-p" style={{ marginTop: 24, fontFamily: "var(--serif)", fontSize: "1.4rem" }}>I almost skipped this advertisement. I stayed because I wanted to understand the story, not because I wanted the product.</p>
-          <div className="g-essence">
-            <small>THE PROBLEM</small>
-            <p className="g-ess-big">AI makes ads cheap to make. But <mark>a view isn’t a customer.</mark></p>
-            <p className="g-ess-sub">Advertisers can pay for attention that never turns into sales, and often find out only after the budget is spent. AdTube is a way to check the story before the spend.</p>
-          </div>
         </section>
 
         <section className="g-chapter" id="wrong" aria-labelledby="wrong-h">
