@@ -395,3 +395,4 @@
 .btt .btt-arrow { color: #C5001F; }
 .btt .btt-ad > small { font-size: clamp(8px, 1.1vw, 11px) !important; line-height: 1.2; }
 .g-verdict { font: 400 clamp(1.1rem, 1rem + .5vw, 1.4rem) var(--serif); margin: 4px 0 14px; color: #202124; border-left: 3px solid var(--am); padding-left: 14px; max-width: none; }
+.g-essence { margin-top: clamp(28px, 4vw, 48px); border-top: 2px solid var(--fg); padding-top: 18px; display: grid; gap: 10px; } .g-essence small { font: 700 12px var(--mono); letter-spacing: .1em; color: var(--fg); } .g-ess-big { font: 400 clamp(1.9rem, 1.1rem + 2.8vw, 3.4rem)/1.1 var(--serif); letter-spacing: -.02em; margin: 0; color: var(--fg); } .g-ess-big mark { background: none; color: inherit; box-shadow: inset 0 -.28em 0 color-mix(in srgb, var(--rd) 35%, transparent); } .g-ess-sub { font-size: clamp(1.05rem, .95rem + .45vw, 1.3rem); max-width: 56rem; margin: 0; color: var(--fg); }
