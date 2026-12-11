@@ -4,14 +4,14 @@ import "@/components/btv/btv.css";
 import { SOURCES } from "@/lib/btv/data";
 import { DEFAULTS, calc } from "@/lib/btv/econ";
 import { CREDITS } from "@/lib/btv/credits";
-export const metadata: Metadata = { title: "Research and strategy notes · Beyond the View", description: "The strategy, validation plan, metrics, architecture and sources behind Beyond the View." };
+export const metadata: Metadata = { title: "Research and strategy notes · Views That Don’t Sell", description: "The strategy, validation plan, metrics, architecture and sources behind Views That Don’t Sell." };
 const PIPE = ["Creative ingestion", "Multimodal processing", "Narrative representation", "Commercial and policy reasoning", "Research agents", "Creative alternatives", "Experiment design", "Performance feedback"];
 const usd = (n: number) => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
 export default function Page() {
   const a = calc(DEFAULTS[0]), b = calc(DEFAULTS[1]);
   return (
     <div className="btv"><div className="btv-sheet btv-notes-page">
-      <nav className="btv-nav" aria-label="Case study"><Link href="/work/beyond-the-view">← Beyond the View</Link><span><Link href="/work/beyond-the-view/studio">AdTube Studio</Link></span></nav>
+      <nav className="btv-nav" aria-label="Case study"><Link href="/work/beyond-the-view">← Views That Don’t Sell</Link><span><Link href="/work/beyond-the-view/studio">AdTube Studio</Link></span></nav>
       <article className="btv-doc">
         <h1 className="btv-h2">Research and strategy notes</h1>
         <p className="btv-p">The thinking behind the story. Everything here is an independent exploration. I assume no access to internal Google systems or data, and nothing is a finding about any company or product.</p>

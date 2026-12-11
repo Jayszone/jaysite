@@ -1,4 +1,4 @@
-# Beyond the View: image asset manifest
+# Views That Don’t Sell: image asset manifest
 
 The page currently uses seven **licensed stand-in photographs** from Wikimedia Commons (`public/btv-*.jpg`, credited on the notes page). They show places and objects, never people, and are not frames from the original advertisement. No image-generation tool was available, so none of the assets below exist yet. Nothing in the code references them.
 

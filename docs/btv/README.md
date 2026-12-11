@@ -1,4 +1,4 @@
-# Beyond the View
+# Views That Don’t Sell
 
 An independent product exploration of a creative intelligence studio for YouTube advertising. Not an official Google or YouTube product.
 

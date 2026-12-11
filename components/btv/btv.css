@@ -1,4 +1,4 @@
-/* Beyond the View. A fixed warm off-white / charcoal / red palette so it reads the same in every site theme.
+/* Views That Don’t Sell. A fixed warm off-white / charcoal / red palette so it reads the same in every site theme.
    The red is YouTube-inspired and used sparingly. Not an official brand standard. */
 .btv { --bg: #F4F1EB; --pw: #FBFAF7; --ink: #1B1B1A; --mut: #5e5a52; --ln: #dcd7cc; --rd: #E5322B; --rdt: #B3140E; --dk: #121110; --dk2: #1f1e1c; --dk3: #2c2b28; --wm: #d9c7a8; --tl: #1d6b5f; --am: #8a5a00; --serif: Georgia, "Times New Roman", serif; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
 .btv-sheet { width: min(88rem, calc(100vw - 2 * var(--gutter))); position: relative; left: 50%; translate: -50% 0; background: var(--bg); color: var(--ink); border: 1px solid var(--ln); border-radius: 20px; overflow: hidden; font-family: var(--sans); font-size: 16px; line-height: 1.5; }

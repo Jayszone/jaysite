@@ -1,4 +1,4 @@
-/* Beyond the View, redesign. Google-inspired light editorial canvas with dark cinematic workspaces.
+/* Views That Don’t Sell, redesign. Google-inspired light editorial canvas with dark cinematic workspaces.
    Red = playback and position. Blue = intelligence. Amber = review or uncertainty. Tokens are original, not official brand values. */
 .g { --wh: #FAFAF7; --pw: #FFFFFF; --gr: #F1F3F4; --tx: #202124; --t2: #5F6368; --bd: #DADCE0; --k0: #111214; --k1: #1C1D20; --k2: #282A2D; --kt: #F1F3F4; --kt2: #bdc1c6; --rd: #FF0033; --rdt: #C5001F; --bl: #4285F4; --blt: #1a5fd0; --gn: #188038; --am: #E37400; --amt: #8f4a00; --serif: Georgia, "Times New Roman", serif; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
 .g-sheet { width: min(90rem, calc(100vw - 2 * var(--gutter))); position: relative; left: 50%; translate: -50% 0; background: var(--wh); color: var(--tx); border: 1px solid var(--bd); border-radius: 24px; overflow: hidden; font-family: var(--sans); font-size: 16px; line-height: 1.5; }

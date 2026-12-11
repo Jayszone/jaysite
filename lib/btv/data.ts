@@ -1,4 +1,4 @@
-// Beyond the View: reconstructed demonstration data. Everything here is the author's recollection, an illustration or a
+// Views That Don’t Sell: reconstructed demonstration data. Everything here is the author's recollection, an illustration or a
 // hypothesis. Timings are approximate. The original advertisement is not available for independent analysis, and its
 // production method has not been verified. No line below is a verbatim quote.
 
