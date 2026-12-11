@@ -43,13 +43,26 @@ export default function Experience() {
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
   const go = (n: number) => { setStage(n); setOpen(null); setSrc(null); setCompose(null); setChat([]); setDone(false); };
   const take = (n?: number) => { auto.current = false; clear(); if (n !== undefined) go(n); };
+  const outer = useRef<HTMLDivElement>(null), stageRef = useRef(0), [scr, setScr] = useState(false);
+  stageRef.current = stage;
   useEffect(() => {
     if (reduced()) { go(1); return; }
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting || started.current || !auto.current) return; started.current = true;
-      timers.current.push(setTimeout(() => auto.current && go(1), 4200), setTimeout(() => auto.current && go(2), 9400));
-    }, { threshold: 0.55 });
-    io.observe(root.current!); return () => { io.disconnect(); clear(); };
+    const can = () => window.innerWidth >= 900 && window.innerHeight >= 600;
+    setScr(can());
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      if (!auto.current || !outer.current || !root.current || !can()) return;
+      const r = outer.current.getBoundingClientRect();
+      const span = Math.max(1, outer.current.offsetHeight - root.current.offsetHeight);
+      const p = Math.max(0, Math.min(1, (72 - r.top) / span));
+      const n = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
+      if (n !== stageRef.current) go(n);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", () => { setScr(can()); on(); });
+    on();
+    return () => { window.removeEventListener("scroll", on); if (raf) cancelAnimationFrame(raf); clear(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -84,11 +97,13 @@ export default function Experience() {
   };
 
   return (
+    <div ref={outer} className={`cs-scr${scr ? " is-on" : ""}`}>
     <div ref={root} className="cs-xp">
       <div className="cs-xp-top">
         <div className="cs-seg" role="group" aria-label="Stage of the patient journey">{STAGES.map((s, i) => <button key={s} aria-pressed={stage === i} onClick={() => take(i)}>{s}</button>)}</div>
         <span className="cs-sim">Scripted simulation · synthetic patient · no model call</span>
       </div>
+      <div className="cs-prog" aria-hidden="true">{STAGES.map((_, i) => <i key={i} className={i <= stage ? "on" : ""} />)}</div>
       <div className="cs-ov" aria-label="Object view header"><b>Object view</b><span>Patient {c.case_id}</span><span>Encounter: {c.label}</span><span>Policy {cur.a.policy_id} {cur.a.policy_version}</span><span>Snapshot {cur.s.snapshot_id}, as of {when(cur.s.as_of)} UTC</span><span>{timeline.length} linked documents</span></div>
       <div className="cs-xp-grid">
         <div className="cs-tl"><h3>Linked documents</h3>
@@ -112,6 +127,7 @@ export default function Experience() {
           <details className="cs-pol"><summary>Applicable policy</summary><p>{policy ? `${policy.policy_id} ${policy.version}, effective ${policy.effective_from}, matched to the admission date. A synthetic fixture with simplified criteria. Public Medicare inpatient admission requirements are context only, not encoded.` : "No policy resolved."}</p></details>
         </div>
       </div>
+    </div>
     </div>
   );
 }

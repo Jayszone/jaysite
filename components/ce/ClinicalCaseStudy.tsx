@@ -101,7 +101,7 @@ export default function ClinicalCaseStudy() {
         {/* 4 · the product experience */}
         <section className="cs-sec" id="experience" aria-labelledby="cs-x">
           <h2 id="cs-x" className="cs-h2" style={{ maxWidth: "26ch" }}>See what changed. Understand why it matters.</h2>
-          <p className="cs-lede" style={{ marginTop: 20 }}>The patient object view: one synthetic patient, its linked documents, findings and actions. The object updates through the stay and is not rebuilt. It plays once and stops when you take over.</p>
+          <p className="cs-lede" style={{ marginTop: 20 }}>The patient object view: one synthetic patient, its linked documents, findings and actions. The object updates through the stay and is not rebuilt. Scroll to move through the stay, or pick a stage yourself.</p>
           <Experience />
           <p style={{ marginTop: 20 }}><Link className="cs-link" href={`${BASE}/workspace`}>Explore the clinical workspace →</Link></p>
         </section>

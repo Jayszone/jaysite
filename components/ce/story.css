@@ -1,7 +1,7 @@
 /* Clinical Evidence Intelligence: story design system. Fixed warm palette so it reads the same in every site theme.
    Tokens are original proposals, not an official brand standard. */
-.cs { --iv: #F7F5F0; --pw: #FFFFFF; --ink: #202724; --fc: #172722; --gg: #5b6a62; --bd: #DCDDD5; --or: #D95823; --ort: #B8430F; --tl: #176C65; --am: #946100; --rd: #A63838; --serif: Georgia, "Times New Roman", serif; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
-.cs-sheet { width: min(88rem, calc(100vw - 2 * var(--gutter))); position: relative; left: 50%; translate: -50% 0; background: var(--iv); color: var(--ink); border-radius: 22px; font-family: var(--sans); font-size: 16px; line-height: 1.5; overflow: hidden; border: 1px solid var(--bd); }
+.cs { --iv: var(--bg); --pw: #FFFFFF; --ink: var(--fg); --fc: var(--fg); --gg: var(--mute); --bd: var(--line); --or: #D95823; --ort: #B8430F; --tl: #176C65; --am: #946100; --rd: #A63838; --serif: Georgia, "Times New Roman", serif; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
+.cs-sheet { width: min(88rem, calc(100vw - 2 * var(--gutter))); position: relative; left: 50%; translate: -50% 0; background: none; color: var(--ink); border-radius: 0; font-family: var(--sans); font-size: 16px; line-height: 1.5; overflow: visible; border: 0; }
 .cs-sheet *, .cs-sheet *::before, .cs-sheet *::after { box-sizing: border-box; }
 .cs-sheet :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
 .cs-sheet :where(ul, ol) { list-style: none; }
@@ -146,3 +146,16 @@
 .cs-cn b { font: 400 clamp(2.2rem, 1.4rem + 2.4vw, 3.4rem)/1 var(--serif); font-variant-numeric: tabular-nums; } .cs-cn p { font-size: 14px; } .cs-cn small.s { font-size: 11.5px; color: var(--gg); line-height: 1.45; } .cs-cn.is-none b { font-size: 1.1rem; font-family: var(--sans); color: var(--gg); }
 .cs-ov { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 10px 22px; border-bottom: 1px solid var(--bd); background: var(--pw); font-size: 12px; } .cs-ov span { font: 12px var(--mono); } .cs-ov b { font-weight: 700; }
 .cs-acts { display: grid; gap: 4px; margin-top: 4px; } .cs-acts li { display: flex; gap: 8px; justify-content: space-between; font-size: 12px; border-top: 1px solid var(--bd); padding-top: 4px; } .cs-acts em { font-style: normal; color: var(--gg); }
+
+/* ---- no enclosing box: text follows the site theme, product panels keep a fixed palette ---- */
+.cs-xp, .on-scroll, .cs-cn, .cs-docc, .cs-xp * { --iv: #F7F5F0; --pw: #FFFFFF; --ink: #202724; --fc: #172722; --gg: #5b6a62; --bd: #DCDDD5; }
+.cs-xp, .on-scroll, .cs-cn { color: #202724; }
+/* scroll-driven stay: the object view stays in place while the page scrolls through the three moments */
+.cs-scr { position: relative; } .cs-scr.is-on .cs-xp { position: sticky; top: 72px; } .cs-scr.is-on::after { content: ""; display: block; height: 150vh; }
+.cs-hint { display: inline-flex; gap: 8px; align-items: center; font: 600 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin-top: 18px; } .cs-hint i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--or); animation: csPulse 1.6s ease-in-out infinite; } @keyframes csPulse { 50% { opacity: .3; } } @media (prefers-reduced-motion: reduce) { .cs-hint i { animation: none; } }
+.cs-prog { display: flex; gap: 4px; padding: 0 22px 10px; background: var(--pw); } .cs-prog i { flex: 1; height: 3px; background: var(--bd); border-radius: 2px; } .cs-prog i.on { background: var(--or); }
+.cs-sheet .cs-body, .cs-out p { color: var(--ink); }
+.cs-dark { background: #172722; } .cs-dark, .cs-dark * { --ink: #eef0ea; --gg: #b9c4bd; --bd: #3a4a43; } .cs-dark h2, .cs-dark h3 { color: #eef0ea; }
+.cs-sheet .cs-btn { background: var(--fg); color: var(--bg); }
+.cs-dark .cs-docc, .cs-dark .cs-docc * { --ink: #202724; --gg: #5b6a62; --bd: #DCDDD5; }
+.cs-tog button[aria-pressed="true"] { color: #172722; }
