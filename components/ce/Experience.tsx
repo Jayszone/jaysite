@@ -89,11 +89,12 @@ export default function Experience() {
         <div className="cs-seg" role="group" aria-label="Stage of the patient journey">{STAGES.map((s, i) => <button key={s} aria-pressed={stage === i} onClick={() => take(i)}>{s}</button>)}</div>
         <span className="cs-sim">Scripted simulation · synthetic patient · no model call</span>
       </div>
+      <div className="cs-ov" aria-label="Object view header"><b>Object view</b><span>Patient {c.case_id}</span><span>Encounter: {c.label}</span><span>Policy {cur.a.policy_id} {cur.a.policy_version}</span><span>Snapshot {cur.s.snapshot_id}, as of {when(cur.s.as_of)} UTC</span><span>{timeline.length} linked documents</span></div>
       <div className="cs-xp-grid">
-        <div className="cs-tl"><h3>Patient timeline</h3>
+        <div className="cs-tl"><h3>Linked documents</h3>
           <ol>{timeline.map((e) => <li key={e.event_id + e.version} className={`${prevIds.has(e.event_id) || (e.supersedes_id && prevIds.has(e.supersedes_id)) ? "" : "is-new"}${e.supersedes_id ? " is-amend" : ""}`}>{SOURCES[e.source_id].title}{!(prevIds.has(e.event_id)) && prev && !e.supersedes_id && <span className="nw">new</span>}{e.supersedes_id && <span className="nw">amended</span>}<small>{when(e.event_at)}</small></li>)}</ol>
         </div>
-        <div className="cs-main"><h3>Evidence assessment</h3>
+        <div className="cs-main"><h3>Findings</h3>
           <p className="cs-now">{NOW[stage]}</p>
           {stage === 0 && cur.a.missing_information.length > 0 && <div className="cs-chg"><b>Clarification suggested</b><ul><li>Ask the attending whether the expected duration of hospital care is documented. Nothing received so far says.</li></ul></div>}
           {stage === 1 && <div className="cs-chg"><b>What changed since the first review</b><ul><li>New: {d.newEvents.map((e) => SOURCES[e.source_id].document_type.toLowerCase() + (e.supersedes_id ? " (amended, earlier version kept)" : "")).join(", ")}</li>{d.changes.map((x) => <li key={x.criterion_id}>{x.text}: {STATUS_LABEL[x.from].toLowerCase()} → {STATUS_LABEL[x.to].toLowerCase()}</li>)}</ul></div>}
@@ -102,7 +103,9 @@ export default function Experience() {
           {stage === 2 && (done ? <div className="cs-done" role="status"><b>Human-reviewed assessment recorded (simulated).</b> {cur.a.findings.length} findings reviewed, {Object.keys(notes).length} with reviewer notes. The oxygen records remain flagged as conflicting for the record. Nothing was sent to any system.</div> : <div className="cs-actions"><button className="pri" onClick={() => { take(); setDone(true); }}>Complete review</button><span className="cs-quiet" style={{ margin: 0, alignSelf: "center" }}>Open a finding to inspect its sources, challenge it or amend it.</span></div>)}
           {stage < 2 && <p className="cs-quiet">Select a finding to see exactly which passages it rests on.</p>}
         </div>
-        <div className="cs-ask"><h3>Ask about this record</h3>
+        <div className="cs-ask"><h3>Actions on this object</h3>
+          <ul className="cs-acts"><li>Acknowledge finding<em>nurse</em></li><li>Request clarification<em>nurse → attending</em></li><li>Challenge or amend<em>physician advisor</em></li><li>Escalate to advisor<em>proposed</em></li></ul>
+          <h3 style={{ marginTop: 18 }}>Ask about this record</h3>
           <div className="cs-q">{ASK[stage].map((q) => <button key={q} onClick={() => ask(q)}>{q}</button>)}</div>
           {chat.length > 0 && <div aria-live="polite" style={{ display: "grid", gap: 8 }}>{chat.slice(-2).map((m, i) => <div className="cs-a" key={i}><p>{m.q}</p><p>{m.text}</p><small>{m.scope}</small></div>)}</div>}
           <form onSubmit={(e) => { e.preventDefault(); ask(free); }} style={{ display: "flex", gap: 6 }}><label style={{ flex: 1 }}><span className="sr-only">Ask a question</span><input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Ask about this snapshot" style={{ width: "100%", border: "1px solid var(--bd)", borderRadius: 8, padding: "8px 10px", font: "inherit", background: "#fff" }} /></label><button style={{ background: "var(--ink)", color: "#fff", borderRadius: 8, padding: "0 14px", fontWeight: 600 }}>Ask</button></form>

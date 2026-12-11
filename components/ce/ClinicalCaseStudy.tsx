@@ -4,6 +4,7 @@ import CeNav from "./Nav";
 import Model from "./Model";
 import Shift from "./Shift";
 import Experience from "./Experience";
+import Ontology from "./Ontology";
 import latest from "@/evals/ce/results/latest.json";
 
 const BASE = "/work/clinical-evidence-intelligence";
@@ -60,8 +61,9 @@ export default function ClinicalCaseStudy() {
           </ol>
           <div className="cs-rebuild"><svg viewBox="0 0 120 36" aria-hidden="true"><path d="M112 4 C 80 34, 40 34, 8 4" fill="none" stroke="#D95823" strokeWidth="2" strokeDasharray="4 4" /><path d="M8 4 l7 1 m-7 -1 l2 7" fill="none" stroke="#D95823" strokeWidth="2" /></svg><p>At the physician advisor step, someone who was not at the bedside has to rebuild days of context from separate notes.</p></div>
 
-          <div className="cs-stats" aria-label="Context from one survey">
-            {STATS.map(([n, d, s, q]) => <div className="cs-stat" key={n}><b>{n}</b><p>{d}</p><small><span style={{ fontWeight: 600 }}>{s}</span> {q}</small></div>)}
+          <div className="cs-chain" aria-label="Context from one survey, attached to the objects it describes">
+            <div className="cs-cn is-none"><small className="k">Encounter</small><b>The record</b><p>Where the evidence is created and keeps changing. The object this experiment models.</p></div>
+            {([["Claim", 0], ["Denial", 1], ["Appeal", 2]] as const).map(([k, i]) => <div className="cs-cn" key={k}><small className="k">{k}</small><b>{STATS[i][0]}</b><p>{STATS[i][1]}</p><small className="s"><span style={{ fontWeight: 600 }}>{STATS[i][2]}</span> {STATS[i][3]}</small></div>)}
           </div>
 
           <div className="cs-pick">
@@ -89,10 +91,17 @@ export default function ClinicalCaseStudy() {
           <Shift />
         </section>
 
+        {/* 3b · the model */}
+        <section className="cs-sec" id="ontology" aria-labelledby="cs-o">
+          <h2 id="cs-o" className="cs-h2" style={{ maxWidth: "24ch" }}>The model of the hospital.</h2>
+          <p className="cs-lede" style={{ marginTop: 20 }}>One patient object with linked documents, findings and actions. Functions read it and suggest. Only a person&apos;s action writes to it. The model is the types in this prototype, on synthetic data. Real permissions and the payer determination are proposed.</p>
+          <Ontology />
+        </section>
+
         {/* 4 · the product experience */}
         <section className="cs-sec" id="experience" aria-labelledby="cs-x">
           <h2 id="cs-x" className="cs-h2" style={{ maxWidth: "26ch" }}>See what changed. Understand why it matters.</h2>
-          <p className="cs-lede" style={{ marginTop: 20 }}>One synthetic patient admitted with pneumonia, at three moments. It plays once and stops when you take over.</p>
+          <p className="cs-lede" style={{ marginTop: 20 }}>The patient object view: one synthetic patient, its linked documents, findings and actions. The object updates through the stay and is not rebuilt. It plays once and stops when you take over.</p>
           <Experience />
           <p style={{ marginTop: 20 }}><Link className="cs-link" href={`${BASE}/workspace`}>Explore the clinical workspace →</Link></p>
         </section>
